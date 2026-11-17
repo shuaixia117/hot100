@@ -2,56 +2,79 @@
 
 我自己的 [LeetCode Hot 100](https://leetcode.cn/studyplan/top-100-liked/) 练习记录：Python 题解 + HTML 动画（便于理解思路）。
 
+## 目录约定
+
+每道题的代码和动画放在对应的分类文件夹里，文件名统一为 `四位题号-题名`：
+
+```
+双指针/
+  0042-接雨水.py      ← 题解
+  0042-接雨水.html    ← 动画（下载到本地用浏览器打开）
+```
+
+## 更新进度
+
+下面的进度表由脚本自动生成，**不要手动改**（标记之外的内容可以随便改）：
+
+```bash
+python3 update_readme.py
+```
+
+也可以让每次 `git commit` 自动更新（每台电脑只需运行一次）：
+
+```bash
+git config core.hooksPath .githooks
+```
+
+<!-- PROGRESS:START -->
 ## 总进度
 
-`█░░░░░░░░░░░░░░░░░░░` **9 / 100**（9%）
+`█░░░░░░░░░░░░░░░░░░░` **9 / 100**（9%）　·　🎬 动画 7 个
 
-| 分类 | 进度 |
-|---|:-:|
-| [哈希](#哈希) | 3 / 3 |
-| [双指针](#双指针) | 4 / 4 |
-| [滑动窗口](#滑动窗口) | 2 / 2 |
-| [子串](#子串) | 0 / 3 |
-| [普通数组](#普通数组) | 0 / 5 |
-| [矩阵](#矩阵) | 0 / 4 |
-| [链表](#链表) | 0 / 14 |
-| [二叉树](#二叉树) | 0 / 15 |
-| [图论](#图论) | 0 / 4 |
-| [回溯](#回溯) | 0 / 8 |
-| [二分查找](#二分查找) | 0 / 6 |
-| [栈](#栈) | 0 / 5 |
-| [堆](#堆) | 0 / 3 |
-| [贪心算法](#贪心算法) | 0 / 4 |
-| [动态规划](#动态规划) | 0 / 10 |
-| [多维动态规划](#多维动态规划) | 0 / 5 |
-| [技巧](#技巧) | 0 / 5 |
-| **合计** | **9 / 100** |
-
-> 更新方法：做完一题后，把对应行的 ⬜ 改成 ✅，在「代码」「动画」列加上文件链接，并更新上面的分类进度和总进度。
+| 分类 | 已完成 | 动画 |
+|---|:-:|:-:|
+| [哈希](#哈希) | 3 / 3 ✅ | 3 |
+| [双指针](#双指针) | 4 / 4 ✅ | 4 |
+| [滑动窗口](#滑动窗口) | 2 / 2 ✅ |  |
+| [子串](#子串) | 0 / 3 |  |
+| [普通数组](#普通数组) | 0 / 5 |  |
+| [矩阵](#矩阵) | 0 / 4 |  |
+| [链表](#链表) | 0 / 14 |  |
+| [二叉树](#二叉树) | 0 / 15 |  |
+| [图论](#图论) | 0 / 4 |  |
+| [回溯](#回溯) | 0 / 8 |  |
+| [二分查找](#二分查找) | 0 / 6 |  |
+| [栈](#栈) | 0 / 5 |  |
+| [堆](#堆) | 0 / 3 |  |
+| [贪心算法](#贪心算法) | 0 / 4 |  |
+| [动态规划](#动态规划) | 0 / 10 |  |
+| [多维动态规划](#多维动态规划) | 0 / 5 |  |
+| [技巧](#技巧) | 0 / 5 |  |
+| **合计** | **9 / 100** | **7** |
 
 ## 哈希
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 1 | [两数之和](https://leetcode.cn/problems/two-sum/) | 🟢 简单 | [py](<哈希/两数之和.py>) |  |
-| ✅ | 49 | [字母异位词分组](https://leetcode.cn/problems/group-anagrams/) | 🟡 中等 | [py](<哈希/字母异位词分组.py>) |  |
-| ✅ | 128 | [最长连续序列](https://leetcode.cn/problems/longest-consecutive-sequence/) | 🟡 中等 | [py](<哈希/最长连续序列.py>) |  |
+| ✅ | 1 | [两数之和](https://leetcode.cn/problems/two-sum/) | 🟢 简单 | [py](<哈希/0001-两数之和.py>) | [🎬](<哈希/0001-两数之和.html>) |
+| ✅ | 49 | [字母异位词分组](https://leetcode.cn/problems/group-anagrams/) | 🟡 中等 | [py](<哈希/0049-字母异位词分组.py>) | [🎬](<哈希/0049-字母异位词分组.html>) |
+| ✅ | 128 | [最长连续序列](https://leetcode.cn/problems/longest-consecutive-sequence/) | 🟡 中等 | [py](<哈希/0128-最长连续序列.py>) | [🎬](<哈希/0128-最长连续序列.html>) |
 
 ## 双指针
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 283 | [移动零](https://leetcode.cn/problems/move-zeroes/) | 🟢 简单 | [py](<双指针/移动零.py>) |  |
-| ✅ | 11 | [盛最多水的容器](https://leetcode.cn/problems/container-with-most-water/) | 🟡 中等 | [py](<双指针/盛水最多的容器.py>) |  |
-| ✅ | 15 | [三数之和](https://leetcode.cn/problems/3sum/) | 🟡 中等 | [py](<双指针/三数之和.py>) |  |
-| ✅ | 42 | [接雨水](https://leetcode.cn/problems/trapping-rain-water/) | 🔴 困难 | [py](<双指针/接雨水.py>) |  |
+| ✅ | 283 | [移动零](https://leetcode.cn/problems/move-zeroes/) | 🟢 简单 | [py](<双指针/0283-移动零.py>) | [🎬](<双指针/0283-移动零.html>) |
+| ✅ | 11 | [盛最多水的容器](https://leetcode.cn/problems/container-with-most-water/) | 🟡 中等 | [py](<双指针/0011-盛最多水的容器.py>) | [🎬](<双指针/0011-盛最多水的容器.html>) |
+| ✅ | 15 | [三数之和](https://leetcode.cn/problems/3sum/) | 🟡 中等 | [py](<双指针/0015-三数之和.py>) | [🎬](<双指针/0015-三数之和.html>) |
+| ✅ | 42 | [接雨水](https://leetcode.cn/problems/trapping-rain-water/) | 🔴 困难 | [py](<双指针/0042-接雨水.py>) | [🎬](<双指针/0042-接雨水.html>) |
 
 ## 滑动窗口
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 🟡 中等 | [py](<滑动窗口/无重复字符的最长字串.py>) |  |
-| ✅ | 438 | [找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 🟡 中等 | [py](<滑动窗口/找到字符串中所有字母异位词.py>) |  |
+| ✅ | 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 🟡 中等 | [py](<滑动窗口/0003-无重复字符的最长子串.py>) |  |
+| ✅ | 438 | [找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 🟡 中等 | [py](<滑动窗口/0438-找到字符串中所有字母异位词.py>) |  |
 
 ## 子串
 
@@ -213,3 +236,4 @@
 | ⬜ | 75 | [颜色分类](https://leetcode.cn/problems/sort-colors/) | 🟡 中等 |  |  |
 | ⬜ | 31 | [下一个排列](https://leetcode.cn/problems/next-permutation/) | 🟡 中等 |  |  |
 | ⬜ | 287 | [寻找重复数](https://leetcode.cn/problems/find-the-duplicate-number/) | 🟡 中等 |  |  |
+<!-- PROGRESS:END -->

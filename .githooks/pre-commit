@@ -1,0 +1,6 @@
+#!/bin/sh
+# 每次 git commit 前自动更新 README 进度表，并把更新一起放进这次提交。
+# 启用方式（每台电脑运行一次）: git config core.hooksPath .githooks
+command -v python3 >/dev/null 2>&1 || exit 0
+python3 update_readme.py && git add README.md
+exit 0
