@@ -11,5 +11,5 @@ class Solution:
                 while cur + 1 in num_set:               #只要下一个数存在，就继续右延伸
                     cur += 1         #下一个数
                     length += 1      #对应长度加1
-                longgest = max(longest, length)         #更新最长长度
+                longest = max(longest, length)         #更新最长长度
         return longest
