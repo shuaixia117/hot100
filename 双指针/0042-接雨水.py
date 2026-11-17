@@ -12,4 +12,9 @@ class Solution:
             else:                                        # 右边的墙更矮（或一样高），右指针这根柱子的水位能确定
                 ans += right_max - height[right]         # 水位就是 right_max
                 right -= 1                               # 处理完，右指针左移
-        return ans                                       # 返回总水量
+        return ans
+
+
+
+
+
