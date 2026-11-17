@@ -29,14 +29,14 @@ git config core.hooksPath .githooks
 <!-- PROGRESS:START -->
 ## 总进度
 
-`█░░░░░░░░░░░░░░░░░░░` **9 / 100**（9%）　·　🎬 动画 7 个
+`██░░░░░░░░░░░░░░░░░░` **11 / 100**（11%）　·　🎬 动画 11 个
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
 | [哈希](#哈希) | 3 / 3 ✅ | 3 |
 | [双指针](#双指针) | 4 / 4 ✅ | 4 |
-| [滑动窗口](#滑动窗口) | 2 / 2 ✅ |  |
-| [子串](#子串) | 0 / 3 |  |
+| [滑动窗口](#滑动窗口) | 2 / 2 ✅ | 2 |
+| [子串](#子串) | 2 / 3 | 2 |
 | [普通数组](#普通数组) | 0 / 5 |  |
 | [矩阵](#矩阵) | 0 / 4 |  |
 | [链表](#链表) | 0 / 14 |  |
@@ -50,7 +50,7 @@ git config core.hooksPath .githooks
 | [动态规划](#动态规划) | 0 / 10 |  |
 | [多维动态规划](#多维动态规划) | 0 / 5 |  |
 | [技巧](#技巧) | 0 / 5 |  |
-| **合计** | **9 / 100** | **7** |
+| **合计** | **11 / 100** | **11** |
 
 ## 哈希
 
@@ -73,15 +73,15 @@ git config core.hooksPath .githooks
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 🟡 中等 | [py](<滑动窗口/0003-无重复字符的最长子串.py>) |  |
-| ✅ | 438 | [找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 🟡 中等 | [py](<滑动窗口/0438-找到字符串中所有字母异位词.py>) |  |
+| ✅ | 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 🟡 中等 | [py](<滑动窗口/0003-无重复字符的最长子串.py>) | [🎬](<滑动窗口/0003-无重复字符的最长子串.html>) |
+| ✅ | 438 | [找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 🟡 中等 | [py](<滑动窗口/0438-找到字符串中所有字母异位词.py>) | [🎬](<滑动窗口/0438-找到字符串中所有字母异位词.html>) |
 
 ## 子串
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ⬜ | 560 | [和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) | 🟡 中等 |  |  |
-| ⬜ | 239 | [滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/) | 🔴 困难 |  |  |
+| ✅ | 560 | [和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) | 🟡 中等 | [py](<子串/0560-和为K的子数组.py>) | [🎬](<子串/0560-和为K的子数组.html>) |
+| ✅ | 239 | [滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/) | 🔴 困难 | [py](<子串/0239-滑动窗口最大值.py>) | [🎬](<子串/0239-滑动窗口最大值.html>) |
 | ⬜ | 76 | [最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/) | 🔴 困难 |  |  |
 
 ## 普通数组
