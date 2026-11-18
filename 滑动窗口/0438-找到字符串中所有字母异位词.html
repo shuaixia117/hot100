@@ -343,7 +343,7 @@ cnt[ord('c') - ord('a')] += 1   # 'c' 出现次数 +1
     </div>
     <div class="k">列表的 ==<small>逐个元素比较</small></div>
     <div class="v">
-      <p><code>window == p_count</code> 会逐个比较 26 个位置，全部相等才是 True。长度固定为 26，所以每次比较是 O(26)，可以看成常数。</p>
+      <p><code>win_count == p_count</code> 会逐个比较 26 个位置，全部相等才是 True。长度固定为 26，所以每次比较是 O(26)，可以看成常数。</p>
     </div>
   </div>
 </section>
@@ -367,7 +367,7 @@ cnt[ord('c') - ord('a')] += 1   # 'c' 出现次数 +1
 
 <section class="sec" id="why">
   <h2>为什么正确，复杂度是多少</h2>
-  <p>循环不变量：处理完 <code>right</code> 之后，<code>window</code> 恰好是 <code>s[max(0, left) .. right]</code> 里每个字母的计数。每进来一个字母加一次，每个字母离开窗口时（它变成 <code>s[left − 1]</code> 的那一步）减一次，所以计数永远和窗口内容一致。当 <code>left ≥ 0</code> 时窗口长度正好是 m，比较结果就是这一段是不是异位词。left 从 0 取到 n − m，每个可能的起点都检查到了。</p>
+  <p>循环不变量：处理完 <code>right</code> 之后，<code>win_count</code> 恰好是 <code>s[max(0, left) .. right]</code> 里每个字母的计数。每进来一个字母加一次，每个字母离开窗口时（它变成 <code>s[left − 1]</code> 的那一步）减一次，所以计数永远和窗口内容一致。当 <code>left ≥ 0</code> 时窗口长度正好是 m，比较结果就是这一段是不是异位词。left 从 0 取到 n − m，每个可能的起点都检查到了。</p>
   <div class="tblwrap"><table class="tbl">
     <tr><th>解法</th><th>时间</th><th>空间</th></tr>
     <tr><td>每段排序后比较</td><td>O(n · m log m)</td><td>O(m)</td></tr>
@@ -380,15 +380,15 @@ cnt[ord('c') - ord('a')] += 1   # 'c' 出现次数 +1
   <h2>易错点</h2>
   <div class="pit">
     <h3>减计数时把 ord('a') 写成了 ord('1')</h3>
-    <p>两个字符长得像，但编码完全不同：<code>ord('a') = 97</code>，<code>ord('1') = 49</code>。写成 <code>ord(s[left-1]) - ord('1')</code> 会得到 48~73 的下标，超出了 26 格，只要 s 比 p 长（第一次有字母被挤出窗口时）就会 IndexError。加和减两处必须用同一个映射。</p>
+    <p>两个字符长得像，但编码完全不同：<code>ord('a') = 97</code>，<code>ord('1') = 49</code>。写成 <code>ord(s[left - 1]) - ord('1')</code> 会得到 48~73 的下标，超出了 26 格，只要 s 比 p 长（第一次有字母被挤出窗口时）就会 IndexError。加和减两处必须用同一个映射。</p>
     <div class="diff">
       <div class="bad"><b>错误写法</b>
 <pre class="py">
-window[ord(s[left-1])-ord('1')] -= 1
+win_count[ord(s[left - 1]) - ord('1')] -= 1
 </pre></div>
       <div class="good"><b>正确写法</b>
 <pre class="py">
-window[ord(s[left-1])-ord('a')] -= 1
+win_count[ord(s[left - 1]) - ord('a')] -= 1
 </pre></div>
     </div>
   </div>
@@ -748,22 +748,26 @@ window[ord(s[left-1])-ord('a')] -= 1
 (function () {
   const E = Engine;
   const CODE = `
+from typing import List
+
 class Solution:
     def findAnagrams(self, s: str, p: str) -> List[int]:
-        n, m = len(s), len(p)                          # m 就是窗口的固定长度 @@nm
-        ans = []                                       # 记录所有异位词的起始下标 @@ans
-        p_count = [0] * 26                             # p 里每个字母出现几次 @@pc
-        for char in p: @@pfor
-            p_count[ord(char)-ord('a')] += 1           # 'a'~'z' 映射到下标 0~25 @@pinc
-        window = [0] * 26                              # 当前窗口里每个字母出现几次 @@win
-        for right in range(n):                         # 右边界逐格右移 @@for
-            window[ord(s[right])-ord('a')] += 1        # 新字母进入窗口 @@add
-            left = right - m + 1                       # 窗口 [left, right] 的左端 @@left
-            if left > 0:                               # s[left-1] 刚被挤出窗口 @@chk
-                window[ord(s[left-1])-ord('a')] -= 1   # 它的计数减 1 @@del
-            if left >= 0 and window == p_count:        # 窗口凑满 m 个，且计数完全相同 @@cmp
-                ans.append(left)                       # 找到一个异位词 @@app
-        return ans @@ret
+        n, m = len(s), len(p)          # n: s 的长度；m: p 的长度，也是窗口的固定长度 @@nm
+        ans = []                       # 存放所有符合条件的起始索引 @@ans
+
+        p_count = [0] * 26             # p 中每个字母出现的次数，下标 0~25 对应 'a'~'z' @@pc
+        for c in p:                    # 遍历 p 的每个字符 @@pfor
+            p_count[ord(c) - ord('a')] += 1   # 把字符映射成下标，对应计数 +1 @@pinc
+
+        win_count = [0] * 26           # 当前窗口中每个字母出现的次数 @@win
+        for right in range(n):         # right: 窗口右边界，每轮右移一格 @@for
+            win_count[ord(s[right]) - ord('a')] += 1   # 新字符 s[right] 进入窗口 @@add
+            left = right - m + 1       # 窗口左边界：保证 [left, right] 长度恰好为 m @@left
+            if left > 0:               # left > 0 说明窗口左边有字符需要移出 @@chk
+                win_count[ord(s[left - 1]) - ord('a')] -= 1   # 把刚离开窗口的 s[left-1] 计数 -1 @@del
+            if left >= 0 and win_count == p_count:   # 窗口已满（长度为 m）且词频完全相同 @@cmp
+                ans.append(left)       # 记录这个窗口的起始索引 @@app
+        return ans                     # 返回所有起始索引 @@ret
 `;
   const A = 'a'.charCodeAt(0);
   const id = c => c.charCodeAt(0) - A;
@@ -776,31 +780,31 @@ class Solution:
 
   function gen(inp) {
     const s = inp.s, p = inp.p, n = s.length, m = p.length, S = [], ans = [];
-    let p_count = null, window = null;
+    let p_count = null, win_count = null;
     const base = () => ({ n, m, ans: ans.slice() });
     const push = (line, desc, vars, viz) => S.push({
       line, desc, vars: E.clone(vars),
-      viz: E.clone(Object.assign({ ans, pc: p_count, win: window }, viz))
+      viz: E.clone(Object.assign({ ans, pc: p_count, win: win_count }, viz))
     });
     push(['nm', 'ans'], '<code>n = ' + n + '</code>，<code>m = ' + m + '</code>：p 的异位词长度一定是 ' + m + '，所以窗口长度固定为 ' + m + '。<code>ans</code> 先是空列表。',
       base(), { right: -1 });
     p_count = new Array(26).fill(0);
     push('pc', '准备一张 26 格的计数表 <code>p_count</code>，全部是 0。', Object.assign(base(), { p_count: brief(p_count) }), { right: -1, phase: 'p' });
     for (let i = 0; i < m; i++) {
-      const char = p[i], k = id(char);
+      const c = p[i], k = id(c);
       p_count[k]++;
-      push(['pfor', 'pinc'], '数 p 的第 ' + (i + 1) + ' 个字母 <code>"' + char + '"</code>：<code>ord("' + char + '") − ord("a") = ' + k + '</code>，<code>p_count[' + k + ']</code> 变成 ' + p_count[k] + '。',
-        Object.assign(base(), { p_count: brief(p_count), char }), { right: -1, phase: 'p', pi: i, chg: char, row: 'p' });
+      push(['pfor', 'pinc'], '数 p 的第 ' + (i + 1) + ' 个字母 <code>"' + c + '"</code>：<code>ord("' + c + '") − ord("a") = ' + k + '</code>，<code>p_count[' + k + ']</code> 变成 ' + p_count[k] + '。',
+        Object.assign(base(), { p_count: brief(p_count), c }), { right: -1, phase: 'p', pi: i, chg: c, row: 'p' });
     }
-    window = new Array(26).fill(0);
-    push('win', 'p 数完了。再准备一张空的计数表 <code>window</code>，用来记录窗口里的字母。', Object.assign(base(), { p_count: brief(p_count), window: brief(window) }), { right: -1 });
+    win_count = new Array(26).fill(0);
+    push('win', 'p 数完了。再准备一张空的计数表 <code>win_count</code>，用来记录窗口里的字母。', Object.assign(base(), { p_count: brief(p_count), win_count: brief(win_count) }), { right: -1 });
     for (let right = 0; right < n; right++) {
-      const V = extra => Object.assign(base(), { p_count: brief(p_count), window: brief(window), right }, extra || {});
+      const V = extra => Object.assign(base(), { p_count: brief(p_count), win_count: brief(win_count), right }, extra || {});
       const prevL = right > 0 ? { left: right - m } : {};
       push('for', '<code>right = ' + right + '</code>，新字母是 <code>s[' + right + '] = "' + s[right] + '"</code>。', V(prevL), { right, left: right - m + 1, pre: true, winL: Math.max(0, right - m) });
       const k = id(s[right]);
-      window[k]++;
-      push('add', '<code>"' + s[right] + '"</code> 进入窗口：<code>window[' + k + ']</code> 变成 ' + window[k] + '。', V(prevL), { right, left: right - m + 1, chg: s[right], row: 'w', adding: true, winL: Math.max(0, right - m) });
+      win_count[k]++;
+      push('add', '<code>"' + s[right] + '"</code> 进入窗口：<code>win_count[' + k + ']</code> 变成 ' + win_count[k] + '。', V(prevL), { right, left: right - m + 1, chg: s[right], row: 'w', adding: true, winL: Math.max(0, right - m) });
       const left = right - m + 1;
       push('left', '窗口左端 <code>left = right − m + 1 = ' + right + ' − ' + m + ' + 1 = ' + left + '</code>' +
         (left < 0 ? '，是负数，说明窗口还没凑满 ' + m + ' 个字母。' : (left === 0 ? '，窗口刚好凑满 ' + m + ' 个字母。' : '。')),
@@ -808,26 +812,26 @@ class Solution:
       if (left > 0) {
         const out = s[left - 1], ko = id(out);
         push('chk', '<code>left = ' + left + ' &gt; 0</code>：窗口已经往右滑过，<code>s[' + (left - 1) + '] = "' + out + '"</code> 被挤出了窗口。', V({ left }), { right, left, removed: left - 1, winL: left - 1 });
-        window[ko]--;
-        push('del', '<code>window[' + ko + ']</code> 减 1，变成 ' + window[ko] + '。现在 window 正好对应 s[' + left + '..' + right + '] = "' + s.slice(left, right + 1) + '"。',
+        win_count[ko]--;
+        push('del', '<code>win_count[' + ko + ']</code> 减 1，变成 ' + win_count[ko] + '。现在 win_count 正好对应 s[' + left + '..' + right + '] = "' + s.slice(left, right + 1) + '"。',
           V({ left }), { right, left, removed: left - 1, chg: out, row: 'w' });
       } else {
         push('chk', '<code>left = ' + left + '</code> 不大于 0，还没有字母离开窗口，不用减。', V({ left }), { right, left });
       }
       if (left < 0) {
         push('cmp', '<code>left = ' + left + ' &lt; 0</code>，窗口不足 ' + m + ' 个字母，<code>and</code> 前半句已经是 False，不用比较计数表。', V({ left }), { right, left });
-      } else if (same(window, p_count)) {
+      } else if (same(win_count, p_count)) {
         push('cmp', '窗口 "' + s.slice(left, right + 1) + '" 的计数和 p 的计数<b>完全相同</b>：它是 p 的异位词。', V({ left }), { right, left, eq: true, cmp: true });
         ans.push(left);
         push('app', '把起点 <code>' + left + '</code> 加入 ans，<code>ans = ' + E.fmt(ans) + '</code>。', V({ left }), { right, left, eq: true, cmp: true, newAns: left });
       } else {
         const diff = [];
-        for (let i = 0; i < 26; i++) if (window[i] !== p_count[i]) diff.push('"' + String.fromCharCode(A + i) + '"');
+        for (let i = 0; i < 26; i++) if (win_count[i] !== p_count[i]) diff.push('"' + String.fromCharCode(A + i) + '"');
         push('cmp', '窗口 "' + s.slice(left, right + 1) + '" 的计数和 p 不同（' + diff.join('、') + ' 的次数对不上），不是异位词。', V({ left }), { right, left, cmp: true });
       }
     }
     push('ret', '遍历结束，返回 <code>' + E.fmt(ans) + '</code>' + (ans.length ? '。' : '，s 里没有 p 的异位词。'),
-      Object.assign(base(), { p_count: brief(p_count), window: brief(window) }), { right: n, done: true });
+      Object.assign(base(), { p_count: brief(p_count), win_count: brief(win_count) }), { right: n, done: true });
     S[S.length - 1].result = ans.slice();
     return S;
   }
@@ -847,7 +851,7 @@ class Solution:
       row('字母', c => '<div style="font-weight:700">' + c + '</div>') +
       row('下标', c => '<div class="dim">' + id(c) + '</div>') +
       row('p_count', cell('p')) +
-      row('window', cell('w')) + '</div>';
+      row('win_count', cell('w')) + '</div>';
   }
 
   function render(st, el, ctx) {

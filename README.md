@@ -29,15 +29,15 @@ git config core.hooksPath .githooks
 <!-- PROGRESS:START -->
 ## 总进度
 
-`██░░░░░░░░░░░░░░░░░░` **11 / 100**（11%）　·　🎬 动画 11 个
+`███░░░░░░░░░░░░░░░░░` **16 / 100**（16%）　·　🎬 动画 16 个
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
 | [哈希](#哈希) | 3 / 3 ✅ | 3 |
 | [双指针](#双指针) | 4 / 4 ✅ | 4 |
 | [滑动窗口](#滑动窗口) | 2 / 2 ✅ | 2 |
-| [子串](#子串) | 2 / 3 | 2 |
-| [普通数组](#普通数组) | 0 / 5 |  |
+| [子串](#子串) | 3 / 3 ✅ | 3 |
+| [普通数组](#普通数组) | 4 / 5 | 4 |
 | [矩阵](#矩阵) | 0 / 4 |  |
 | [链表](#链表) | 0 / 14 |  |
 | [二叉树](#二叉树) | 0 / 15 |  |
@@ -50,7 +50,7 @@ git config core.hooksPath .githooks
 | [动态规划](#动态规划) | 0 / 10 |  |
 | [多维动态规划](#多维动态规划) | 0 / 5 |  |
 | [技巧](#技巧) | 0 / 5 |  |
-| **合计** | **11 / 100** | **11** |
+| **合计** | **16 / 100** | **16** |
 
 ## 哈希
 
@@ -82,16 +82,16 @@ git config core.hooksPath .githooks
 |:-:|--:|---|:-:|:-:|:-:|
 | ✅ | 560 | [和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) | 🟡 中等 | [py](<子串/0560-和为K的子数组.py>) | [🎬](<子串/0560-和为K的子数组.html>) |
 | ✅ | 239 | [滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/) | 🔴 困难 | [py](<子串/0239-滑动窗口最大值.py>) | [🎬](<子串/0239-滑动窗口最大值.html>) |
-| ⬜ | 76 | [最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/) | 🔴 困难 |  |  |
+| ✅ | 76 | [最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/) | 🔴 困难 | [py](<子串/0076-最小覆盖子串.py>) | [🎬](<子串/0076-最小覆盖子串.html>) |
 
 ## 普通数组
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ⬜ | 53 | [最大子数组和](https://leetcode.cn/problems/maximum-subarray/) | 🟡 中等 |  |  |
-| ⬜ | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 🟡 中等 |  |  |
-| ⬜ | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 🟡 中等 |  |  |
-| ⬜ | 238 | [除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 🟡 中等 |  |  |
+| ✅ | 53 | [最大子数组和](https://leetcode.cn/problems/maximum-subarray/) | 🟡 中等 | [py](<普通数组/0053-最大子数组和.py>) | [🎬](<普通数组/0053-最大子数组和.html>) |
+| ✅ | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 🟡 中等 | [py](<普通数组/0056-合并区间.py>) | [🎬](<普通数组/0056-合并区间.html>) |
+| ✅ | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 🟡 中等 | [py](<普通数组/0189-轮转数组.py>) | [🎬](<普通数组/0189-轮转数组.html>) |
+| ✅ | 238 | [除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 🟡 中等 | [py](<普通数组/0238-除了自身以外数组的乘积.py>) | [🎬](<普通数组/0238-除了自身以外数组的乘积.html>) |
 | ⬜ | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 🔴 困难 |  |  |
 
 ## 矩阵
