@@ -91,7 +91,7 @@ git config core.hooksPath .githooks
 | ✅ | 53 | [最大子数组和](https://leetcode.cn/problems/maximum-subarray/) | 🟡 中等 | [py](<普通数组/0053-最大子数组和.py>) | [🎬](<普通数组/0053-最大子数组和.html>) |
 | ✅ | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 🟡 中等 | [py](<普通数组/0056-合并区间.py>) | [🎬](<普通数组/0056-合并区间.html>) |
 | ✅ | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 🟡 中等 | [py](<普通数组/0189-轮转数组.py>) | [🎬](<普通数组/0189-轮转数组.html>) |
-| ✅ | 238 | [除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 🟡 中等 | [py](<普通数组/0238-除了自身以外数组的乘积.py>) | [🎬](<普通数组/0238-除了自身以外数组的乘积.html>) |
+| ✅ | 238 | [除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 🟡 中等 | [py](<普通数组/0238-除自身以外数组的乘积.py>) | [🎬](<普通数组/0238-除自身以外数组的乘积.html>) |
 | ⬜ | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 🔴 困难 |  |  |
 
 ## 矩阵
