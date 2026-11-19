@@ -29,7 +29,7 @@ git config core.hooksPath .githooks
 <!-- PROGRESS:START -->
 ## 总进度
 
-`███░░░░░░░░░░░░░░░░░` **16 / 100**（16%）　·　🎬 动画 16 个
+`████░░░░░░░░░░░░░░░░` **21 / 100**（21%）　·　🎬 动画 21 个
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
@@ -37,8 +37,8 @@ git config core.hooksPath .githooks
 | [双指针](#双指针) | 4 / 4 ✅ | 4 |
 | [滑动窗口](#滑动窗口) | 2 / 2 ✅ | 2 |
 | [子串](#子串) | 3 / 3 ✅ | 3 |
-| [普通数组](#普通数组) | 4 / 5 | 4 |
-| [矩阵](#矩阵) | 0 / 4 |  |
+| [普通数组](#普通数组) | 5 / 5 ✅ | 5 |
+| [矩阵](#矩阵) | 4 / 4 ✅ | 4 |
 | [链表](#链表) | 0 / 14 |  |
 | [二叉树](#二叉树) | 0 / 15 |  |
 | [图论](#图论) | 0 / 4 |  |
@@ -50,7 +50,7 @@ git config core.hooksPath .githooks
 | [动态规划](#动态规划) | 0 / 10 |  |
 | [多维动态规划](#多维动态规划) | 0 / 5 |  |
 | [技巧](#技巧) | 0 / 5 |  |
-| **合计** | **16 / 100** | **16** |
+| **合计** | **21 / 100** | **21** |
 
 ## 哈希
 
@@ -92,16 +92,16 @@ git config core.hooksPath .githooks
 | ✅ | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 🟡 中等 | [py](<普通数组/0056-合并区间.py>) | [🎬](<普通数组/0056-合并区间.html>) |
 | ✅ | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 🟡 中等 | [py](<普通数组/0189-轮转数组.py>) | [🎬](<普通数组/0189-轮转数组.html>) |
 | ✅ | 238 | [除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 🟡 中等 | [py](<普通数组/0238-除自身以外数组的乘积.py>) | [🎬](<普通数组/0238-除自身以外数组的乘积.html>) |
-| ⬜ | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 🔴 困难 |  |  |
+| ✅ | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 🔴 困难 | [py](<普通数组/0041-缺失的第一个正数.py>) | [🎬](<普通数组/0041-缺失的第一个正数.html>) |
 
 ## 矩阵
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ⬜ | 73 | [矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes/) | 🟡 中等 |  |  |
-| ⬜ | 54 | [螺旋矩阵](https://leetcode.cn/problems/spiral-matrix/) | 🟡 中等 |  |  |
-| ⬜ | 48 | [旋转图像](https://leetcode.cn/problems/rotate-image/) | 🟡 中等 |  |  |
-| ⬜ | 240 | [搜索二维矩阵 II](https://leetcode.cn/problems/search-a-2d-matrix-ii/) | 🟡 中等 |  |  |
+| ✅ | 73 | [矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes/) | 🟡 中等 | [py](<矩阵/0073-矩阵置零.py>) | [🎬](<矩阵/0073-矩阵置零.html>) |
+| ✅ | 54 | [螺旋矩阵](https://leetcode.cn/problems/spiral-matrix/) | 🟡 中等 | [py](<矩阵/0054-螺旋矩阵.py>) | [🎬](<矩阵/0054-螺旋矩阵.html>) |
+| ✅ | 48 | [旋转图像](https://leetcode.cn/problems/rotate-image/) | 🟡 中等 | [py](<矩阵/0048-旋转图像.py>) | [🎬](<矩阵/0048-旋转图像.html>) |
+| ✅ | 240 | [搜索二维矩阵 II](https://leetcode.cn/problems/search-a-2d-matrix-ii/) | 🟡 中等 | [py](<矩阵/0240-搜索二维矩阵II.py>) | [🎬](<矩阵/0240-搜索二维矩阵II.html>) |
 
 ## 链表
 

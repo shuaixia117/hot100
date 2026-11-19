@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>54. 螺旋矩阵｜Hot 100 矩阵</title>
+<style>:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --surface-2:#F4F6F9; --ink:#1A2330; --muted:#586374;
+  --rule:#D3D9E1; --rule-2:#E3E7ED;
+  --accent:#0D7A78; --accent-soft:#D5EEEC; --on-accent:#FFFFFF; --on-tag:#FFFFFF;
+  --p-a:#6D45C4; --p-a-soft:#E8E0F8;
+  --p-b:#C9620A; --p-b-soft:#FBE5CC;
+  --p-c:#BE2F66; --p-c-soft:#F8DCE7;
+  --ok:#1F7D4B; --ok-soft:#D5EFE0;
+  --warn:#8F6000; --warn-soft:#FAEDC4;
+  --bad:#BC3932; --bad-soft:#F7DCDA;
+  --water:#3B88D4; --water-soft:#CBE0F5;
+  --bar:#3A4554; --bar-dim:#BEC5CF;
+  --code-bg:#F6F8FA; --code-on:#FFF1B8;
+  --t-kw:#A0269E; --t-bi:#0A66C2; --t-num:#B25400; --t-str:#2B7A2F; --t-cm:#6F7B8E; --t-fn:#1D5CB8; --t-self:#AD3A2D;
+  --shadow:0 1px 2px rgba(18,28,42,.06),0 12px 30px rgba(18,28,42,.07);
+  color-scheme: light;
+}
+body.track-tp{ --accent:#3546A6; --accent-soft:#DFE3F7; }
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141A; --surface:#171D25; --surface-2:#1D242E; --ink:#E2E7EE; --muted:#98A3B3;
+    --rule:#2E3845; --rule-2:#252D38;
+    --accent:#45B5AF; --accent-soft:#16332F; --on-accent:#0D1216; --on-tag:#10141A;
+    --p-a:#AE93F4; --p-a-soft:#2B2547;
+    --p-b:#F2A14B; --p-b-soft:#3A2915;
+    --p-c:#F282AB; --p-c-soft:#3D1E2A;
+    --ok:#5DCB8C; --ok-soft:#163324;
+    --warn:#E5BA4C; --warn-soft:#342B11;
+    --bad:#F27D74; --bad-soft:#3A1C1A;
+    --water:#5AA7EE; --water-soft:#1B3452;
+    --bar:#8E99A9; --bar-dim:#38414D;
+    --code-bg:#131920; --code-on:#3A3316;
+    --t-kw:#D78BE2; --t-bi:#71B4F3; --t-num:#F0AA62; --t-str:#8FCC80; --t-cm:#7D8899; --t-fn:#82AFF6; --t-self:#F08C80;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.28);
+    color-scheme: dark;
+  }
+  body.track-tp{ --accent:#94A1F3; --accent-soft:#222949; }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px; line-height:1.78;
+}
+code,pre,.mono,.formula,.tag,.vt,.map,.bars,.schip,.flow{
+  font-family:"JetBrains Mono","SF Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* ---------- hero ---------- */
+header.hero{padding-top:44px;padding-bottom:28px}
+.crumb{color:var(--muted);font-size:.9rem;margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,2.75rem);line-height:1.2;margin:.25em 0 .4em;font-weight:700;letter-spacing:-.01em}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.badge{font-size:.82rem;line-height:1.5;padding:2px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--rule);color:var(--muted)}
+.badge.easy{color:var(--ok);border-color:var(--ok)}
+.badge.mid{color:var(--warn);border-color:var(--warn)}
+.badge.hard{color:var(--bad);border-color:var(--bad)}
+.lead{font-size:1.06rem;max-width:44em;margin:0 0 16px}
+.examples{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.92rem;margin:0 0 22px;max-width:46em}
+.examples dt{color:var(--muted)}
+.examples dd{margin:0;font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.88rem;overflow-wrap:anywhere}
+.motto{border-left:4px solid var(--accent);background:var(--surface);padding:14px 20px;border-radius:0 10px 10px 0;max-width:46em;margin:0}
+.motto span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:2px}
+.motto p{margin:0;font-size:1.08rem;font-weight:600;line-height:1.7}
+
+nav.toc{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule-2)}
+nav.toc .wrap{display:flex;gap:2px 18px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+nav.toc a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav.toc a:hover{color:var(--accent)}
+
+/* ---------- sections ---------- */
+main{padding-bottom:70px}
+section.sec{padding:40px 0 6px;scroll-margin-top:52px}
+h2{font-size:1.4rem;line-height:1.35;margin:0 0 16px;font-weight:700}
+h3{font-size:1.04rem;line-height:1.5;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:44em}
+ul.plain{margin:0 0 12px;padding-left:1.2em;max-width:44em}
+ul.plain li{margin:4px 0}
+:not(pre)>code{font-size:.88em;background:var(--surface-2);border:1px solid var(--rule-2);padding:0 5px;border-radius:5px;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+
+pre.py{background:var(--code-bg);border:1px solid var(--rule-2);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:.86rem;line-height:1.62;margin:8px 0 14px;max-width:100%}
+
+.kv{display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr);border-top:1px solid var(--rule)}
+.kv>div{padding:16px 0;border-bottom:1px solid var(--rule);min-width:0}
+.kv .k{font-weight:700;padding-right:20px}
+.kv .k small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;line-height:1.5;margin-top:2px}
+.kv .v p:last-child,.kv .v pre:last-child{margin-bottom:0}
+@media (max-width:680px){
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .kv .k{border-bottom:none;padding-bottom:0}
+}
+
+.analogy{background:var(--accent-soft);border-radius:10px;padding:14px 18px;max-width:46em;margin:6px 0 16px}
+.analogy p:last-child{margin-bottom:0}
+
+table.tbl{border-collapse:collapse;margin:6px 0 16px;font-size:.93rem;min-width:min(100%,520px)}
+table.tbl th,table.tbl td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.tbl th{color:var(--muted);font-weight:600}
+table.tbl td code{white-space:nowrap}
+.tblwrap{overflow-x:auto}
+
+.pit{border-top:1px solid var(--rule);padding:18px 0 6px}
+.pit:last-of-type{border-bottom:1px solid var(--rule)}
+.pit h3{margin:0 0 6px}
+.diff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 12px}
+.diff>div>b{display:block;font-size:.84rem;font-weight:600;margin-bottom:2px}
+.diff .bad>b{color:var(--bad)}
+.diff .good>b{color:var(--ok)}
+.diff .bad pre{border-color:var(--bad);border-style:dashed}
+.diff .good pre{border-color:var(--ok)}
+.diff pre{margin:0}
+@media (max-width:720px){.diff{grid-template-columns:minmax(0,1fr)}}
+
+details.think{background:var(--surface);border:1px solid var(--rule);border-radius:10px;margin:0 0 12px;max-width:50em}
+details.think summary{cursor:pointer;padding:14px 100px 14px 18px;font-weight:600;list-style:none;display:block;position:relative;line-height:1.7}
+details.think summary::-webkit-details-marker{display:none}
+details.think summary::after{content:"展开答案";position:absolute;right:18px;top:16px;font-size:.82rem;font-weight:400;color:var(--accent)}
+details.think[open] summary::after{content:"收起"}
+details.think .ans{padding:12px 18px 6px;border-top:1px dashed var(--rule)}
+p.tryfirst{color:var(--muted);font-size:.92rem}
+
+.links{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;max-width:48em;margin:0}
+.links dt{font-weight:700;white-space:nowrap}
+.links dd{margin:0}
+@media (max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.links dd{margin-bottom:8px}}
+
+/* ---------- demo shell ---------- */
+.demo{background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:inherit;font-size:.92rem;padding:6px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.inbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:10px}
+.inbar label{display:flex;flex-direction:column;font-size:.84rem;color:var(--muted);gap:3px}
+.inbar input{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.93rem;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface-2);color:var(--ink);min-width:230px;max-width:100%}
+.inbar input.short{min-width:90px;width:90px}
+.inbar input.wide{min-width:min(400px,100%)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.btn{font:inherit;font-size:.9rem;line-height:1.4;padding:6px 13px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.sm{padding:3px 10px;font-size:.82rem}
+.err{color:var(--bad);font-size:.9rem;margin:0 0 10px}
+.err[hidden]{display:none}
+
+.viz{border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);padding:16px;min-height:150px;overflow-x:auto}
+.vblk{margin-bottom:16px}
+.vblk:last-child{margin-bottom:0}
+.vcap{font-size:.84rem;color:var(--muted);margin-bottom:6px}
+.formula{display:inline-block;font-size:.92rem;background:var(--surface);border:1px solid var(--rule-2);border-radius:8px;padding:6px 12px;line-height:1.6}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.desc{margin:12px 0;padding:12px 16px;border-left:4px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0;min-height:3.5em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.ctrl input[type=range]{flex:1 1 140px;min-width:120px;accent-color:var(--accent)}
+.ctrl .cnt{font-size:.85rem;color:var(--muted);min-width:6.5em;text-align:right;white-space:nowrap}
+.ctrl label{font-size:.85rem;color:var(--muted);display:flex;gap:4px;align-items:center}
+.ctrl select{font:inherit;font-size:.85rem;padding:3px 6px;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(230px,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--rule-2);border-radius:10px;overflow:hidden;background:var(--code-bg)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-bottom:1px solid var(--rule-2);font-size:.84rem;color:var(--muted);background:var(--surface)}
+.code{padding:8px 0;overflow-x:auto;font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.82rem;line-height:1.68}
+.ln{display:flex;white-space:pre;width:max-content;min-width:100%;padding-right:16px;border-left:3px solid transparent}
+.ln .no{flex:none;width:2.4em;text-align:right;padding-right:12px;color:var(--muted);opacity:.65;user-select:none}
+.ln.on{background:var(--code-on);border-left-color:var(--accent)}
+.ln.on .no{opacity:1;color:var(--ink)}
+.vt{width:100%;border-collapse:collapse;font-size:.83rem}
+.vt tr{border-bottom:1px solid var(--rule-2)}
+.vt tr:last-child{border-bottom:none}
+.vt th{text-align:left;font-weight:500;color:var(--muted);padding:6px 10px 6px 12px;width:1%;white-space:nowrap;vertical-align:top}
+.vt td{padding:6px 12px 6px 4px;overflow-wrap:anywhere}
+.vt tr.chg td{background:var(--warn-soft)}
+.vempty{padding:10px 12px;margin:0;font-size:.85rem;color:var(--muted)}
+.hint{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+
+/* ---------- array cells ---------- */
+.arr{display:flex;flex-wrap:wrap;gap:8px 6px}
+.arr .empty{color:var(--muted);font-size:.9rem}
+.cell{display:flex;flex-direction:column;align-items:center;min-width:48px}
+.cell .box{min-width:48px;height:48px;padding:0 9px;display:flex;align-items:center;justify-content:center;border:2px solid var(--rule);border-radius:9px;background:var(--surface);font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:1rem;font-weight:600;white-space:nowrap;transition:background-color .18s,border-color .18s,opacity .18s}
+.cell .idx{font-size:.72rem;color:var(--muted);margin-top:3px;font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;line-height:1.2}
+.cell .tags{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:20px;margin-top:3px}
+.arr-sm .cell{min-width:36px}
+.arr-sm .cell .box{min-width:36px;height:36px;font-size:.86rem;border-width:1.5px;border-radius:7px;padding:0 6px}
+.tag{display:inline-block;font-size:.72rem;line-height:1;padding:3px 6px;border-radius:5px;color:var(--on-tag);font-weight:700;white-space:nowrap}
+.tag.p-a{background:var(--p-a)}
+.tag.p-b{background:var(--p-b)}
+.tag.p-c{background:var(--p-c)}
+.tag.p-n{background:var(--surface);color:var(--muted);border:1px solid var(--rule);font-weight:500}
+.c-z1 .box{background:var(--ok-soft)}
+.c-z2 .box{border-style:dashed;background:transparent;color:var(--muted)}
+.c-in .box{border-color:var(--accent)}
+.c-pa .box{border-color:var(--p-a);background:var(--p-a-soft)}
+.c-pb .box{border-color:var(--p-b);background:var(--p-b-soft)}
+.c-pc .box{border-color:var(--p-c);background:var(--p-c-soft)}
+.c-cur .box{border-color:var(--accent);background:var(--accent-soft)}
+.c-mark .box{border-color:var(--warn);background:var(--warn-soft)}
+.c-bad .box{border-color:var(--bad);background:var(--bad-soft)}
+.c-hit .box{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.c-dim{opacity:.34}
+
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:2px solid var(--rule);background:var(--surface)}
+.sw.cur{border-color:var(--accent);background:var(--accent-soft)}
+.sw.in{border-color:var(--accent)}
+.sw.hit{border-color:var(--ok);background:var(--ok-soft)}
+.sw.z1{background:var(--ok-soft)}
+.sw.z2{border-style:dashed;background:transparent}
+.sw.mark{border-color:var(--warn);background:var(--warn-soft)}
+.sw.bad{border-color:var(--bad);background:var(--bad-soft)}
+.sw.dim{opacity:.4}
+.sw.pa{border-color:var(--p-a);background:var(--p-a-soft)}
+.sw.pb{border-color:var(--p-b);background:var(--p-b-soft)}
+.sw.pc{border-color:var(--p-c);background:var(--p-c-soft)}
+.sw.bdim{border-color:var(--bar-dim);background:var(--bar-dim)}
+.sw.bar{border-color:var(--bar);background:var(--bar)}
+.sw.water{border-color:var(--water);background:var(--water-soft)}
+.sw.best{border:2px dashed var(--ok);background:transparent}
+.sw.line-a{border:none;border-top:2px dashed var(--p-a);border-radius:0;height:0;width:18px;vertical-align:3px}
+.sw.line-b{border:none;border-top:2px dashed var(--p-b);border-radius:0;height:0;width:18px;vertical-align:3px}
+
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--rule-2);border-radius:8px;padding:5px 12px;font-size:.88rem}
+.stat b{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:1rem;margin:0 4px}
+
+/* ---------- hash map ---------- */
+.map{display:inline-grid;grid-template-columns:auto auto auto;gap:5px 6px;align-items:center;font-size:.9rem}
+.mrow{display:contents}
+.mrow>span{padding:3px 11px;border-radius:7px;background:var(--surface);border:1.5px solid var(--rule);text-align:center}
+.mrow>span.marrow{border:none;background:none;padding:0;color:var(--muted)}
+.mrow.m-new>span:not(.marrow){border-color:var(--accent);background:var(--accent-soft)}
+.mrow.m-hit>span:not(.marrow){border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+.map-empty{color:var(--muted);font-size:.9rem}
+.ghost{font-size:.88rem;color:var(--bad);margin-top:8px}
+
+/* ---------- buckets / chips ---------- */
+.buckets{display:flex;flex-wrap:wrap;gap:10px}
+.bucket{border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);padding:8px 10px;min-width:118px}
+.bucket .bk{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.bucket.m-new{border-color:var(--ok);background:var(--ok-soft)}
+.bucket.m-hit{border-color:var(--accent);background:var(--accent-soft)}
+.schip{display:inline-block;font-size:.88rem;padding:2px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--rule);margin:2px}
+.schip.new{border-color:var(--ok);border-width:2px;font-weight:700}
+.schip.key{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.88rem}
+.flow .op{color:var(--muted);font-size:.8rem}
+
+.trains{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start}
+.train{padding:6px;border-radius:12px;border:2px dashed transparent}
+.train.on{border-color:var(--accent);background:var(--surface)}
+.train .tl{font-size:.74rem;color:var(--muted);text-align:center;margin-top:2px}
+
+/* ---------- bars ---------- */
+.bars{min-width:280px}
+.bw{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:end}
+.blab{font-size:.74rem;color:var(--muted);text-align:right;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.9}
+.barea{position:relative;display:grid;border-bottom:2px solid var(--bar);margin-top:16px}
+.bcol{position:relative;z-index:2;display:flex;flex-direction:column-reverse;align-items:stretch;padding:0 1px;height:100%}
+.bars.thin .bcol{align-items:center}
+.bbar{background:var(--bar);border-radius:3px 3px 0 0;transition:height .2s,background-color .2s}
+.bars.thin .bbar{width:30%;min-width:6px}
+.bwat{background:var(--water-soft);border:1.5px solid var(--water);border-bottom:none;border-radius:2px 2px 0 0}
+.bcol.b-pa .bbar{background:var(--p-a)}
+.bcol.b-pb .bbar{background:var(--p-b)}
+.bcol.b-cur .bbar{background:var(--accent)}
+.bcol.b-dim .bbar{background:var(--bar-dim)}
+.bov{position:absolute;bottom:0;z-index:1}
+.bov.ov-water{background:var(--water-soft);border-top:2px solid var(--water)}
+.bov.ov-best{z-index:3;border:2px dashed var(--ok);border-bottom:none;background:transparent}
+.blv{position:absolute;z-index:3;height:0;border-top:2px dashed currentColor}
+.blv.p-a{color:var(--p-a)}
+.blv.p-b{color:var(--p-b)}
+.blv span{position:absolute;bottom:3px;left:2px;font-size:.68rem;line-height:1.2;white-space:nowrap;background:var(--surface-2);padding:0 3px;border-radius:3px;font-weight:700}
+.blv.right span{left:auto;right:2px}
+.bcells{display:grid}
+.bcells>div{text-align:center;font-size:.76rem;padding:2px 0;border-bottom:1px solid var(--rule-2);overflow:hidden;white-space:nowrap}
+.bcells>div.on{background:var(--accent-soft);font-weight:700}
+.bcells>div.hot{background:var(--water-soft);font-weight:700}
+.bcells>div.dim{opacity:.38}
+.bcells.btags>div{border-bottom:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:24px;padding-top:4px}
+.bcells.btags .tag{padding:3px 4px}
+
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .demo{padding:12px}
+  .viz{padding:12px}
+  .cell,.cell .box{min-width:40px}
+  .cell .box{height:42px;font-size:.92rem}
+  .bw{grid-template-columns:70px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body class="track-mat">
+<header class="hero wrap">
+  <p class="crumb">Hot 100 矩阵专题，第 2 题（共 4 题）</p>
+  <h1>54. 螺旋矩阵</h1>
+  <div class="badges"><span class="badge mid">中等</span><span class="badge">矩阵</span><span class="badge">模拟</span><span class="badge">边界收缩</span></div>
+  <p class="lead">给定 m 行 n 列的矩阵，按照<b>顺时针螺旋</b>顺序（从左上角开始，向右、向下、向左、向上一圈圈往里走），返回所有元素。</p>
+  <dl class="examples">
+    <dt>示例 1</dt><dd>[[1,2,3],[4,5,6],[7,8,9]] → [1,2,3,6,9,8,7,4,5]</dd>
+    <dt>示例 2</dt><dd>[[1,2,3,4],[5,6,7,8],[9,10,11,12]] → [1,2,3,4,8,12,11,10,9,5,6,7]</dd>
+  </dl>
+  <div class="motto"><span>一句话记住</span><p>用 top、bottom、left、right 框住还没走的矩形；每走完一条边，就把那条边的边界往里收一格。走下边和左边之前，先确认还剩行、还剩列。</p></div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#basic">基础知识</a><a href="#idea">核心思路</a><a href="#demo-sec">逐步演示</a><a href="#why">正确性与复杂度</a><a href="#pit">易错点</a><a href="#think">思考题</a><a href="#link">知识联系</a>
+</div></nav>
+
+<main class="wrap">
+<section class="sec" id="basic">
+  <h2>先补基础知识</h2>
+  <div class="kv">
+    <div class="k">四条闭区间边界</div>
+    <div class="v">
+      <p>还没走过的部分始终是一个矩形：行从 <code>top</code> 到 <code>bottom</code>，列从 <code>left</code> 到 <code>right</code>，两端都包含。只要 <code>top &lt;= bottom</code> 并且 <code>left &lt;= right</code>，矩形就不为空。</p>
+    </div>
+    <div class="k">倒着走的 range</div>
+    <div class="v">
+<pre class="py">
+list(range(3, 0, -1))        # [3, 2, 1]：终点 0 不包含
+list(range(right, left - 1, -1))   # 从 right 走到 left，包含 left
+</pre>
+      <p>想包含 left，终点就要写 <code>left - 1</code>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="idea">
+  <h2>核心思路：走一条边，收一条边</h2>
+  <p>每一圈按顺序走四条边，每走完一条，对应的边界就往里收一格：</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>边</th><th>位置</th><th>方向</th><th>走完以后</th></tr>
+    <tr><td>① 上边</td><td>第 top 行</td><td>left → right</td><td><code>top += 1</code></td></tr>
+    <tr><td>② 右边</td><td>第 right 列</td><td>top → bottom</td><td><code>right -= 1</code></td></tr>
+    <tr><td>③ 下边</td><td>第 bottom 行</td><td>right → left</td><td><code>bottom -= 1</code></td></tr>
+    <tr><td>④ 左边</td><td>第 left 列</td><td>bottom → top</td><td><code>left += 1</code></td></tr>
+  </table></div>
+  <p>因为每条边用的是“已经收缩过的”边界，四个角不会被重复取。比如上边取了右上角以后 top 下移了，右边就从新的 top 开始，不会再取一次右上角。</p>
+  <div class="analogy"><p>像削苹果皮：沿着最外圈削一整圈，苹果就小了一圈；再削下一圈。剩下最后一条窄条时，只削一次就够了，不能再沿原路削回来。</p></div>
+</section>
+
+<section class="sec" id="demo-sec">
+  <h2>逐步演示</h2>
+  <p class="muted">实线框是还没走过的矩形（四条边界框住的部分），绿色是已经取出的元素。试试“单行”“单列”，看那两个 if 是怎么起作用的。</p>
+  <div id="demo"></div>
+</section>
+
+<section class="sec" id="why">
+  <h2>为什么正确，复杂度是多少</h2>
+  <p>每一轮 while 开始时，未访问的元素正好是 [top, bottom] × [left, right] 这个矩形，已经取出的元素按螺旋顺序排在 result 里。上边和右边一定能走（矩形不为空），走完以后矩形可能只剩 0 行或 0 列，所以下边和左边要先检查。每个元素恰好被取一次。</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>解法</th><th>时间</th><th>额外空间</th></tr>
+    <tr><td>visited 数组 + 方向数组，撞墙就右转</td><td>O(mn)</td><td>O(mn)</td></tr>
+    <tr><td>四条边界收缩</td><td>O(mn)</td><td>O(1)（不算输出）</td></tr>
+  </table></div>
+</section>
+
+<section class="sec" id="pit">
+  <h2>易错点</h2>
+  <div class="pit">
+    <h3>漏掉下边、左边之前的 if</h3>
+    <p>只剩一行时（比如 [[1,2,3]]），上边走完 top 已经大于 bottom。如果不检查，下边会把同一行再倒着取一遍，结果变成 [1,2,3,2,1]。单列时左边同理。</p>
+    <div class="diff">
+      <div class="bad"><b>错误写法</b>
+<pre class="py">
+for j in range(right, left - 1, -1):
+    result.append(matrix[bottom][j])
+bottom -= 1
+</pre></div>
+      <div class="good"><b>正确写法</b>
+<pre class="py">
+if top <= bottom:
+    for j in range(right, left - 1, -1):
+        result.append(matrix[bottom][j])
+    bottom -= 1
+</pre></div>
+    </div>
+  </div>
+  <div class="pit">
+    <h3>倒序 range 的终点没减 1</h3>
+    <p><code>range(right, left, -1)</code> 不包含 left，会漏掉每一圈下边最左边、左边最上面的那个元素。</p>
+  </div>
+  <div class="pit">
+    <h3>边界收缩的时机不对</h3>
+    <p>要在走完一条边之后<b>立刻</b>收缩，下一条边才能用新边界避开角上的元素。如果一圈走完再统一收缩，四个角都会被取两次。</p>
+  </div>
+</section>
+
+<section class="sec" id="think">
+  <h2>思考题</h2>
+  <p class="tryfirst">先自己想一想，或者用上面的演示验证，再展开答案。</p>
+  <details class="think"><summary>为什么上边和右边之前不用加 if，只有下边和左边需要？</summary>
+    <div class="ans"><p>进入 while 时矩形一定不为空，所以上边一定能走。走完上边 top 加一，可能 top &gt; bottom，这时右边的 <code>range(top, bottom + 1)</code> 是空的，自然什么也不做，不会出错。下边、左边是<b>倒着</b>走的，它们的 range 在矩形已经为空时不一定是空的（会走回头路），所以必须先判断。</p></div>
+  </details>
+  <details class="think"><summary>59. 螺旋矩阵 II 要求“按螺旋顺序填入 1 到 n²”，代码怎么改？</summary>
+    <div class="ans"><p>边界和四条边的走法完全不变，只是把 <code>result.append(matrix[i][j])</code> 换成 <code>matrix[i][j] = num; num += 1</code>，事先建好一个 n × n 的空矩阵。</p></div>
+  </details>
+  <details class="think"><summary>还有一种“visited + 方向数组”的写法，它和边界收缩比有什么优缺点？</summary>
+    <div class="ans"><p>方向数组 <code>[(0,1),(1,0),(0,-1),(-1,0)]</code> 配合 visited 标记，撞到边界或走过的格子就右转。写法更统一，不用考虑单行单列的特殊情况，但需要 O(mn) 的 visited 空间。边界收缩不需要额外空间，但要小心那两个 if。</p></div>
+  </details>
+</section>
+
+<section class="sec" id="link">
+  <h2>知识联系</h2>
+  <dl class="links">
+    <dt>48. 旋转图像</dt><dd>同样是“一圈一圈”处理矩阵，那题可以按圈做四元素轮换。</dd>
+    <dt>73. 矩阵置零</dt><dd>同在矩阵专题，练习二维下标。</dd>
+    <dt>59. 螺旋矩阵 II</dt><dd>反过来：按螺旋顺序往矩阵里填数。</dd>
+  </dl>
+</section>
+</main>
+
+<script>(function () {
+  'use strict';
+
+  const KW = new Set(['class', 'def', 'return', 'for', 'in', 'if', 'elif', 'else', 'while', 'and', 'or', 'not',
+    'break', 'continue', 'from', 'import', 'None', 'True', 'False', 'is', 'pass', 'lambda']);
+  const BI = new Set(['len', 'range', 'min', 'max', 'set', 'list', 'sorted', 'enumerate', 'int', 'str', 'tuple',
+    'dict', 'print', 'ord', 'sum', 'abs', 'defaultdict']);
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Tiny Python highlighter (one line at a time)
+  function hlPy(line) {
+    const re = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\d+)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
+    let out = '', m, afterDef = false;
+    while ((m = re.exec(line)) !== null) {
+      if (m[1] !== undefined) out += '<span style="color:var(--t-cm)">' + esc(m[1]) + '</span>';
+      else if (m[2] !== undefined) out += '<span style="color:var(--t-str)">' + esc(m[2]) + '</span>';
+      else if (m[3] !== undefined) out += '<span style="color:var(--t-num)">' + m[3] + '</span>';
+      else if (m[4] !== undefined) {
+        const w = m[4];
+        if (afterDef) { out += '<span style="color:var(--t-fn);font-weight:600">' + w + '</span>'; afterDef = false; }
+        else if (KW.has(w)) { out += '<span style="color:var(--t-kw)">' + w + '</span>'; if (w === 'def' || w === 'class') afterDef = true; }
+        else if (BI.has(w)) out += '<span style="color:var(--t-bi)">' + w + '</span>';
+        else if (w === 'self') out += '<span style="color:var(--t-self)">' + w + '</span>';
+        else out += w;
+      } else out += esc(m[5]);
+    }
+    return out;
+  }
+
+  // A code line may end with "@@name" so that steps can point at it by name
+  function parseCode(src) {
+    const raw = src.replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
+    const lines = [], marks = {};
+    raw.forEach((l, i) => {
+      const m = l.match(/\s*@@(\w+)\s*$/);
+      if (m) { marks[m[1]] = i + 1; l = l.slice(0, m.index); }
+      lines.push(l.replace(/\s+$/, ''));
+    });
+    return { lines, marks };
+  }
+
+  function clone(v) {
+    if (v instanceof Map) return new Map([...v].map(([k, x]) => [k, clone(x)]));
+    if (v instanceof Set) return new Set(v);
+    if (Array.isArray(v)) return v.map(clone);
+    if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) o[k] = clone(v[k]); return o; }
+    return v;
+  }
+
+  // Python-like display of values
+  function fmt(v) {
+    if (v === null || v === undefined) return 'None';
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (typeof v === 'number') return String(v);
+    if (typeof v === 'string') return '"' + v + '"';
+    if (v instanceof Map) return '{' + [...v].map(([k, x]) => fmt(k) + ': ' + fmt(x)).join(', ') + '}';
+    if (v instanceof Set) return v.size ? '{' + [...v].map(fmt).join(', ') + '}' : 'set()';
+    if (Array.isArray(v)) return '[' + v.map(fmt).join(', ') + ']';
+    if (v && v.raw !== undefined) return v.raw;
+    return String(v);
+  }
+
+  function parseIntList(s, o) {
+    o = o || {};
+    const t = String(s).replace(/[\[\]]/g, ' ').trim();
+    if (!t) {
+      if (o.allowEmpty) return [];
+      throw new Error('请至少输入一个整数，用逗号隔开，例如 ' + (o.example || '1,2,3'));
+    }
+    const parts = t.split(/[,，\s]+/).filter(Boolean);
+    const arr = parts.map(p => {
+      if (!/^-?\d+$/.test(p)) throw new Error('“' + p + '” 不是整数，请用逗号隔开整数，例如 ' + (o.example || '1,2,3'));
+      return parseInt(p, 10);
+    });
+    if (o.minLen && arr.length < o.minLen) throw new Error('这道题至少需要 ' + o.minLen + ' 个数');
+    if (o.maxLen && arr.length > o.maxLen) throw new Error('为了看清每一步，最多输入 ' + o.maxLen + ' 个数');
+    if (o.min !== undefined && arr.some(x => x < o.min)) throw new Error('数值不能小于 ' + o.min);
+    if (o.max !== undefined && arr.some(x => x > o.max)) throw new Error('为了看清每一步，数值不要超过 ' + o.max);
+    return arr;
+  }
+
+  function addPtr(ptrs, i, label, c) {
+    if (i === null || i === undefined || i < 0) return;
+    (ptrs[i] = ptrs[i] || []).push({ label, c });
+  }
+
+  function tagsHTML(list) {
+    return (list || []).map(p => '<span class="tag ' + p.c + '">' + esc(p.label) + '</span>').join('');
+  }
+
+  function arrayView(vals, o) {
+    o = o || {};
+    const cls = o.cls || {}, ptrs = o.ptrs || {}, f = o.fmt || (v => v);
+    if (!vals.length) return '<div class="arr"><span class="empty">（空数组）</span></div>';
+    return '<div class="arr' + (o.small ? ' arr-sm' : '') + '">' + vals.map((v, i) =>
+      '<div class="cell ' + (cls[i] || '') + '"><div class="box">' + esc(f(v)) + '</div>' +
+      (o.noIdx ? '' : '<div class="idx">' + i + '</div>') +
+      (o.noTags ? '' : '<div class="tags">' + tagsHTML(ptrs[i]) + '</div>') + '</div>'
+    ).join('') + '</div>';
+  }
+
+  function mapView(entries, o) {
+    o = o || {};
+    if (!entries.length) return '<div class="map-empty">{ }（空）</div>';
+    return '<div class="map">' + entries.map(([k, v]) =>
+      '<div class="mrow ' + (o.hl === k ? o.hlc : '') + '"><span class="mk">' + esc(k) + '</span><span class="marrow">:</span><span class="mv">' + esc(v) + '</span></div>'
+    ).join('') + '</div>';
+  }
+
+  function barsView(o) {
+    const hs = o.heights, n = hs.length, H = o.H || 190;
+    if (!n) return '<div class="muted">（空数组）</div>';
+    const water = o.water || [];
+    const top = Math.max(1, o.ymax || 0, ...hs.map((h, i) => h + (water[i] || 0)));
+    const px = v => (Math.max(0, v) / top * H).toFixed(1);
+    const pc = v => (v * 100).toFixed(3) + '%';
+    const gc = 'grid-template-columns:repeat(' + n + ',minmax(0,1fr))';
+    const ov = (o.overlays || []).map(r =>
+      '<div class="bov ' + r.c + '" style="left:' + pc((r.l + 0.5) / n) + ';width:' + pc((r.r - r.l) / n) + ';height:' + px(r.h) + 'px"></div>').join('');
+    const lv = (o.levels || []).map(r =>
+      '<div class="blv ' + r.c + '" style="left:' + pc(r.from / n) + ';width:' + pc((r.to - r.from + 1) / n) + ';bottom:' + px(r.h) + 'px">' +
+      (r.label ? '<span>' + esc(r.label) + '</span>' : '') + '</div>').join('');
+    const cols = hs.map((h, i) => {
+      const w = water[i] || 0;
+      return '<div class="bcol ' + ((o.cls && o.cls[i]) || '') + '"><div class="bbar" style="height:' + px(h) + 'px"></div>' +
+        (w > 0 ? '<div class="bwat" style="height:' + px(w) + 'px"></div>' : '') + '</div>';
+    }).join('');
+    let html = '<div class="bars' + (o.thin ? ' thin' : '') + '"><div class="bw"><div class="blab"></div><div class="barea" style="height:' + H + 'px;' + gc + '">' + ov + cols + lv + '</div></div>';
+    (o.rows || []).forEach(row => {
+      html += '<div class="bw"><div class="blab" title="' + esc(row.label) + '">' + esc(row.label) + '</div><div class="bcells" style="' + gc + '">' +
+        row.vals.map((v, i) => '<div class="' + ((row.cls && row.cls[i]) || '') + '">' + (v === null || v === undefined ? '·' : esc(v)) + '</div>').join('') + '</div></div>';
+    });
+    if (o.ptrs) {
+      html += '<div class="bw"><div class="blab"></div><div class="bcells btags" style="' + gc + '">' +
+        hs.map((_, i) => '<div>' + tagsHTML(o.ptrs[i]) + '</div>').join('') + '</div></div>';
+    }
+    return html + '</div>';
+  }
+
+  function legend(items) {
+    return '<div class="legend">' + items.map(([c, t]) => '<span><i class="sw ' + c + '"></i>' + t + '</span>').join('') + '</div>';
+  }
+
+  function highlightStatic() {
+    document.querySelectorAll('pre.py').forEach(pre => {
+      const text = pre.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+      pre.innerHTML = text.split('\n').map(hlPy).join('\n');
+    });
+  }
+
+  function inView(el) {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+  }
+
+  function init(cfg) {
+    const root = document.getElementById('demo');
+    const modes = cfg.modes.map(m => Object.assign({}, m, parseCode(m.code)));
+    let mi = cfg.defaultMode || 0, steps = [], idx = 0, timer = null, input = null;
+
+    const tabs = modes.length > 1
+      ? '<div class="tabs" role="tablist" aria-label="选择解法">' + modes.map((m, k) =>
+        '<button class="tab" role="tab" data-k="' + k + '">' + esc(m.label) + '</button>').join('') + '</div>'
+      : '';
+    const ins = cfg.inputs.map(f =>
+      '<label>' + esc(f.label) + '<input id="in-' + f.id + '" type="text" value="' + esc(f.value) + '" spellcheck="false" autocomplete="off"' +
+      (f.short ? ' class="short"' : (f.wide ? ' class="wide"' : '')) + '></label>').join('');
+    const pres = (cfg.presets || []).map((p, k) => '<button class="btn sm" data-p="' + k + '">' + esc(p.label) + '</button>').join('');
+
+    root.innerHTML = '<div class="demo">' + tabs +
+      '<div class="inbar">' + ins + '<button class="btn primary" id="b-load">载入这组数据</button></div>' +
+      (pres ? '<div class="presets">换成题目示例：' + pres + '</div>' : '') +
+      '<div class="err" id="err" hidden></div>' +
+      '<div class="viz" id="viz"></div>' +
+      '<div class="desc" id="desc" aria-live="polite"></div>' +
+      '<div class="ctrl">' +
+      '<button class="btn" id="b-first">回到开头</button>' +
+      '<button class="btn" id="b-prev">上一步</button>' +
+      '<button class="btn primary" id="b-play">自动播放</button>' +
+      '<button class="btn" id="b-next">下一步</button>' +
+      '<button class="btn" id="b-last">跳到结尾</button>' +
+      '<input type="range" id="scrub" min="0" max="0" value="0" aria-label="拖动到任意一步">' +
+      '<span class="cnt" id="cnt"></span>' +
+      '<label>速度<select id="spd"><option value="1600">慢</option><option value="900" selected>中</option><option value="420">快</option></select></label>' +
+      '</div>' +
+      '<div class="dgrid">' +
+      '<div class="panel"><div class="panel-h"><span id="code-title">代码</span><button class="btn sm" id="b-copy">复制代码</button></div><div class="code" id="code"></div></div>' +
+      '<div class="panel"><div class="panel-h"><span>变量（黄色表示这一步刚改变）</span></div><div id="vars"></div></div>' +
+      '</div>' +
+      '<p class="hint">键盘：← → 单步，空格 自动播放或暂停。改完输入框后按回车也能载入。</p>' +
+      '</div>';
+
+    const $ = id => root.querySelector('#' + id);
+    const viz = $('viz'), desc = $('desc'), codeEl = $('code'), varsEl = $('vars'), err = $('err');
+    const bFirst = $('b-first'), bPrev = $('b-prev'), bPlay = $('b-play'), bNext = $('b-next'), bLast = $('b-last');
+    const scrub = $('scrub'), cnt = $('cnt'), spd = $('spd'), bCopy = $('b-copy'), codeTitle = $('code-title');
+
+    function renderCode() {
+      const m = modes[mi];
+      codeEl.innerHTML = m.lines.map((l, i) =>
+        '<div class="ln" data-n="' + (i + 1) + '"><span class="no">' + (i + 1) + '</span><span class="src">' + (hlPy(l) || ' ') + '</span></div>').join('');
+      codeTitle.textContent = modes.length > 1 ? '代码：' + m.label : '代码';
+      root.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(+t.dataset.k === mi)));
+    }
+
+    function show() {
+      const st = steps[idx], m = modes[mi];
+      try { cfg.render(st, viz, { input, mode: m.id, idx, steps }); }
+      catch (e) { viz.textContent = '这一步的图没有画出来：' + e.message; console.error(e); (window.__renderErrors = window.__renderErrors || []).push(e.message); }
+      desc.innerHTML = st.desc || '';
+      const names = st.line == null ? [] : (Array.isArray(st.line) ? st.line : [st.line]);
+      const on = new Set(names.map(nm => {
+        if (!(nm in m.marks)) (window.__badMarks = window.__badMarks || []).push(m.id + ':' + nm);
+        return m.marks[nm];
+      }));
+      codeEl.querySelectorAll('.ln').forEach(el => el.classList.toggle('on', on.has(+el.dataset.n)));
+      const v = st.vars || {}, prev = idx > 0 ? (steps[idx - 1].vars || {}) : null;
+      const keys = Object.keys(v);
+      varsEl.innerHTML = keys.length
+        ? '<table class="vt">' + keys.map(k => {
+          const s = fmt(v[k]);
+          const ch = prev && (!(k in prev) || fmt(prev[k]) !== s);
+          return '<tr class="' + (ch ? 'chg' : '') + '"><th>' + esc(k) + '</th><td>' + esc(s) + '</td></tr>';
+        }).join('') + '</table>'
+        : '<p class="vempty">还没有创建变量</p>';
+      cnt.textContent = '第 ' + (idx + 1) + ' / ' + steps.length + ' 步';
+      scrub.max = steps.length - 1;
+      scrub.value = idx;
+      bFirst.disabled = bPrev.disabled = idx === 0;
+      bNext.disabled = bLast.disabled = idx === steps.length - 1;
+    }
+
+    function go(k) { k = Math.max(0, Math.min(steps.length - 1, k)); if (k !== idx) { idx = k; show(); } }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = '自动播放'; }
+    function play() {
+      if (idx >= steps.length - 1) { idx = 0; show(); }
+      timer = setInterval(() => { if (idx < steps.length - 1) { idx++; show(); } else stop(); }, +spd.value);
+      bPlay.textContent = '暂停';
+    }
+    function toggle() { if (timer) stop(); else play(); }
+
+    function build() {
+      stop();
+      steps = modes[mi].generate(clone(input));
+      idx = 0;
+      show();
+    }
+    function load() {
+      const vals = {};
+      cfg.inputs.forEach(f => { vals[f.id] = $('in-' + f.id).value; });
+      try { input = cfg.parse(vals); }
+      catch (e) { err.textContent = e.message; err.hidden = false; return; }
+      err.hidden = true;
+      build();
+    }
+
+    bFirst.onclick = () => { stop(); go(0); };
+    bPrev.onclick = () => { stop(); go(idx - 1); };
+    bNext.onclick = () => { stop(); go(idx + 1); };
+    bLast.onclick = () => { stop(); go(steps.length - 1); };
+    bPlay.onclick = toggle;
+    scrub.oninput = () => { stop(); go(+scrub.value); };
+    spd.onchange = () => { if (timer) { stop(); play(); } };
+    $('b-load').onclick = load;
+    cfg.inputs.forEach(f => { $('in-' + f.id).addEventListener('keydown', e => { if (e.key === 'Enter') load(); }); });
+    root.querySelectorAll('[data-p]').forEach(b => {
+      b.onclick = () => {
+        const p = cfg.presets[+b.dataset.p];
+        Object.keys(p.values).forEach(id => { $('in-' + id).value = p.values[id]; });
+        load();
+      };
+    });
+    root.querySelectorAll('.tab').forEach(t => {
+      t.onclick = () => { mi = +t.dataset.k; renderCode(); if (input) build(); };
+    });
+    bCopy.onclick = () => {
+      const text = modes[mi].lines.join('\n') + '\n';
+      const done = () => { bCopy.textContent = '已复制'; setTimeout(() => { bCopy.textContent = '复制代码'; }, 1400); };
+      const fallback = () => {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { bCopy.textContent = '请手动复制'; }
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    };
+    document.addEventListener('keydown', e => {
+      const t = e.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (!inView(root)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(idx - 1); }
+      else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'SUMMARY') { e.preventDefault(); toggle(); }
+    });
+
+    renderCode();
+    load();
+    window.__demo = {
+      cfg, modes,
+      run: (k, inp) => modes[k].generate(clone(inp)),
+      steps: () => steps,
+      goto: k => go(k),
+      setMode: k => { mi = k; renderCode(); build(); },
+      count: () => steps.length
+    };
+  }
+
+  window.Engine = { init, esc, fmt, clone, parseIntList, addPtr, arrayView, mapView, barsView, legend, hlPy };
+  highlightStatic();
+})();
+</script>
+<script>
+(function () {
+  const E = Engine;
+  const CODE = `
+from typing import List                              # 导入 List 用于类型标注（LeetCode 已自动导入，本地运行要自己写）
+
+
+class Solution:
+    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
+        result = []                                  # 按螺旋顺序存放取出的元素 @@res
+        top, bottom = 0, len(matrix) - 1             # 上下边界：未访问区域的第一行和最后一行（闭区间） @@tb
+        left, right = 0, len(matrix[0]) - 1          # 左右边界：未访问区域的第一列和最后一列（闭区间） @@lr
+
+        while top <= bottom and left <= right:       # 只要未访问的矩形还不为空，就继续走一圈 @@while
+            for j in range(left, right + 1):         # ① 上边：在第 top 行，从左走到右 @@f1
+                result.append(matrix[top][j])        # 取出元素 @@a1
+            top += 1                                 # 上边这一行用完了，上边界下移 @@t
+
+            for i in range(top, bottom + 1):         # ② 右边：在第 right 列，从上走到下 @@f2
+                result.append(matrix[i][right])      # 取出元素 @@a2
+            right -= 1                               # 右边这一列用完了，右边界左移 @@r
+
+            if top <= bottom:                        # 还有没走过的行，才走下边（防止单行时走回头路） @@c3
+                for j in range(right, left - 1, -1): # ③ 下边：在第 bottom 行，从右走到左 @@f3
+                    result.append(matrix[bottom][j]) # 取出元素 @@a3
+                bottom -= 1                          # 下边这一行用完了，下边界上移 @@b
+
+            if left <= right:                        # 还有没走过的列，才走左边（防止单列时走回头路） @@c4
+                for i in range(bottom, top - 1, -1): # ④ 左边：在第 left 列，从下走到上 @@f4
+                    result.append(matrix[i][left])   # 取出元素 @@a4
+                left += 1                            # 左边这一列用完了，左边界右移 @@l
+
+        return result                                # 返回螺旋顺序的结果 @@ret
+`;
+  // ---- 矩阵视图与输入解析（各矩阵题共用） ----
+  function gridView(M, o) {
+    o = o || {};
+    const m = M.length, n = m ? M[0].length : 0, cls = o.cls || {};
+    const mono = 'font-family:JetBrains Mono,SF Mono,Menlo,Consolas,monospace;font-size:.72rem';
+    const extraCol = o.rowExtra ? 1 : 0;
+    let h = '<div style="display:inline-grid;grid-template-columns:minmax(22px,auto) repeat(' + n + ',auto)' + (extraCol ? ' auto' : '') + ';gap:6px;align-items:center">';
+    h += '<div></div>';
+    for (let j = 0; j < n; j++) h += '<div style="text-align:center;' + mono + ';color:var(--' + (o.colHl === j ? 'accent);font-weight:700' : 'muted)') + '">' + j + '</div>';
+    if (extraCol) h += '<div style="' + mono + ';color:var(--muted);padding-left:6px">' + (o.rowExtraTitle || '') + '</div>';
+    for (let i = 0; i < m; i++) {
+      h += '<div style="text-align:right;' + mono + ';color:var(--' + (o.rowHl === i ? 'accent);font-weight:700' : 'muted)') + '">' + i + '</div>';
+      for (let j = 0; j < n; j++) {
+        const c = cls[i + ',' + j] || '';
+        h += '<div class="cell ' + c + '" style="min-width:0"><div class="box">' + E.esc(M[i][j]) + '</div></div>';
+      }
+      if (extraCol) h += '<div style="padding-left:6px">' + o.rowExtra[i] + '</div>';
+    }
+    if (o.colExtra) {
+      h += '<div style="' + mono + ';color:var(--muted);text-align:right;white-space:nowrap">' + (o.colExtraTitle || '') + '</div>';
+      for (let j = 0; j < n; j++) h += '<div style="text-align:center">' + o.colExtra[j] + '</div>';
+      if (extraCol) h += '<div></div>';
+    }
+    return h + '</div>';
+  }
+
+  function flag(b, on) {
+    return '<span class="schip' + (b ? ' key' : '') + (on ? ' new' : '') + '" style="font-size:.74rem;margin:0">' + (b ? 'True' : 'False') + '</span>';
+  }
+
+  function parseMatrix(text, o) {
+    o = o || {};
+    const rows = [];
+    const re = /\[([^\[\]]*)\]/g;
+    let mm;
+    while ((mm = re.exec(String(text))) !== null) {
+      const t = mm[1].trim();
+      if (!t) throw new Error('矩阵里不能有空行');
+      rows.push(t.split(/[,，\s]+/).filter(Boolean).map(p => {
+        if (!/^-?\d+$/.test(p)) throw new Error('“' + p + '” 不是整数');
+        return parseInt(p, 10);
+      }));
+    }
+    if (!rows.length) throw new Error('请按 [[1,2,3],[4,5,6]] 的格式输入矩阵');
+    const n = rows[0].length;
+    if (rows.some(r => r.length !== n)) throw new Error('每一行的元素个数必须相同');
+    if (o.square && rows.length !== n) throw new Error('这道题的矩阵必须是正方形（行数 = 列数）');
+    if (rows.length > (o.maxR || 5) || n > (o.maxC || 5)) throw new Error('为了看清每一步，矩阵最多 ' + (o.maxR || 5) + ' 行 ' + (o.maxC || 5) + ' 列');
+    const all = rows.flat();
+    if (o.min !== undefined && all.some(x => x < o.min)) throw new Error('数值不能小于 ' + o.min);
+    if (o.max !== undefined && all.some(x => x > o.max)) throw new Error('数值不要超过 ' + o.max);
+    return rows;
+  }
+  const mfmt = M => '[' + M.map(r => '[' + r.join(', ') + ']').join(', ') + ']';
+
+  function gen(inp) {
+    const M = inp.matrix, m = M.length, n = M[0].length, S = [], result = [], visited = [];
+    let top = null, bottom = null, left = null, right = null;
+    const push = (line, desc, vars, viz) => S.push({
+      line, desc, vars: E.clone(vars),
+      viz: E.clone(Object.assign({ top, bottom, left, right, result, visited }, viz))
+    });
+    const B = extra => Object.assign({ result }, top === null ? {} : { top, bottom }, left === null ? {} : { left, right }, extra || {});
+    push('res', '<code>result = []</code>，按螺旋顺序存放取出的元素。', B(), {});
+    top = 0; bottom = m - 1;
+    push('tb', '<code>top = 0</code>，<code>bottom = ' + (m - 1) + '</code>：未访问的行是 [0, ' + (m - 1) + ']。', B(), {});
+    left = 0; right = n - 1;
+    push('lr', '<code>left = 0</code>，<code>right = ' + (n - 1) + '</code>：未访问的列是 [0, ' + (n - 1) + ']。实线框就是还没走的矩形。', B(), {});
+    let round = 0;
+    const take = (i, j, f, a, side) => {
+      result.push(M[i][j]);
+      visited.push(i + ',' + j);
+      push([f, a], side + '：取 <code>matrix[' + i + '][' + j + '] = ' + M[i][j] + '</code>。', B(f === 'f1' || f === 'f3' ? { j } : { i }), { cur: [i, j] });
+    };
+    while (top <= bottom && left <= right) {
+      round++;
+      push('while', '第 ' + round + ' 圈：<code>top = ' + top + ' &lt;= bottom = ' + bottom + '</code> 且 <code>left = ' + left + ' &lt;= right = ' + right + '</code>，矩形还不为空。', B(), {});
+      for (let j = left; j <= right; j++) take(top, j, 'f1', 'a1', '① 上边（第 ' + top + ' 行，左 → 右）');
+      top++;
+      push('t', '上边走完，<code>top</code> 下移到 ' + top + '。', B(), { moved: 'top' });
+      if (top > bottom) push('f2', '② 右边：<code>range(' + top + ', ' + (bottom + 1) + ')</code> 是空的（已经没有行了），什么也不取。', B(), {});
+      for (let i = top; i <= bottom; i++) take(i, right, 'f2', 'a2', '② 右边（第 ' + right + ' 列，上 → 下）');
+      right--;
+      push('r', '右边走完，<code>right</code> 左移到 ' + right + '。', B(), { moved: 'right' });
+      if (top <= bottom) {
+        push('c3', '<code>top = ' + top + ' &lt;= bottom = ' + bottom + '</code>，还有没走过的行，走下边。', B(), {});
+        if (right < left) push('f3', '③ 下边：<code>range(' + right + ', ' + (left - 1) + ', -1)</code> 是空的（已经没有列了），什么也不取。', B(), {});
+        for (let j = right; j >= left; j--) take(bottom, j, 'f3', 'a3', '③ 下边（第 ' + bottom + ' 行，右 → 左）');
+        bottom--;
+        push('b', '下边走完，<code>bottom</code> 上移到 ' + bottom + '。', B(), { moved: 'bottom' });
+      } else {
+        push('c3', '<code>top = ' + top + ' &gt; bottom = ' + bottom + '</code>：已经没有没走过的行了，<b>跳过下边</b>。不加这个判断，就会沿着刚走过的那一行倒着再取一遍。', B(), { skip: true });
+      }
+      if (left <= right) {
+        push('c4', '<code>left = ' + left + ' &lt;= right = ' + right + '</code>，还有没走过的列，走左边。', B(), {});
+        if (bottom < top) push('f4', '④ 左边：<code>range(' + bottom + ', ' + (top - 1) + ', -1)</code> 是空的（已经没有行了），什么也不取。', B(), {});
+        for (let i = bottom; i >= top; i--) take(i, left, 'f4', 'a4', '④ 左边（第 ' + left + ' 列，下 → 上）');
+        left++;
+        push('l', '左边走完，<code>left</code> 右移到 ' + left + '。', B(), { moved: 'left' });
+      } else {
+        push('c4', '<code>left = ' + left + ' &gt; right = ' + right + '</code>：已经没有没走过的列了，<b>跳过左边</b>。', B(), { skip: true });
+      }
+    }
+    push('while', '<code>top = ' + top + '</code>，<code>bottom = ' + bottom + '</code>，<code>left = ' + left + '</code>，<code>right = ' + right + '</code>：矩形已经空了，循环结束。', B(), {});
+    push('ret', '返回 <code>' + E.fmt(result) + '</code>，一共 ' + result.length + ' 个元素，每个只取了一次。', B(), { done: true });
+    S[S.length - 1].result = result.slice();
+    return S;
+  }
+
+  function render(st, el, ctx) {
+    const M = ctx.input.matrix, m = M.length, n = M[0].length, v = st.viz, cls = {};
+    const vis = new Set(v.visited);
+    for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) {
+      const k = i + ',' + j;
+      if (vis.has(k)) cls[k] = v.done ? 'c-hit' : 'c-z1';
+      else if (v.top !== null && v.left !== null && i >= v.top && i <= v.bottom && j >= v.left && j <= v.right) cls[k] = 'c-in';
+    }
+    if (v.cur) cls[v.cur[0] + ',' + v.cur[1]] = 'c-cur';
+    const tag = (t, c, on) => '<span class="tag ' + c + '" style="margin-right:3px' + (on ? ';outline:2px solid var(--warn);outline-offset:1px' : '') + '">' + t + '</span>';
+    const rowExtra = M.map((_, i) => (v.top === i ? tag('top', 'p-a', v.moved === 'top') : '') + (v.bottom === i ? tag('bottom', 'p-b', v.moved === 'bottom') : ''));
+    const colExtra = M[0].map((_, j) => (v.left === j ? tag('left', 'p-a', v.moved === 'left') : '') + (v.right === j ? tag('right', 'p-b', v.moved === 'right') : ''));
+    const stat = (name, val) => '<span class="stat">' + name + '<b>' + (val === null ? '—' : val) + '</b></span>';
+    const rc = {};
+    if (v.cur) rc[v.result.length - 1] = 'c-cur';
+    el.innerHTML =
+      '<div class="vblk"><div class="vcap">matrix（实线框：还没走过的矩形）</div>' + gridView(M, { cls, rowExtra, colExtra }) + '</div>' +
+      '<div class="vblk stats">' + stat('top', v.top) + stat('bottom', v.bottom) + stat('left', v.left) + stat('right', v.right) + '</div>' +
+      '<div class="vblk"><div class="vcap">result</div>' + E.arrayView(v.result, { small: true, noTags: true, cls: rc }) + '</div>' +
+      E.legend([['in', '还没走过的矩形'], ['cur', '这一步取出的元素'], ['z1', '已经取出']]);
+  }
+
+  Engine.init({
+    modes: [{ id: 'bound', label: '四条边界收缩', code: CODE, generate: gen }],
+    inputs: [{ id: 'm', label: 'matrix', value: '[[1,2,3],[4,5,6],[7,8,9]]', wide: true }],
+    presets: [
+      { label: '示例 1', values: { m: '[[1,2,3],[4,5,6],[7,8,9]]' } },
+      { label: '示例 2', values: { m: '[[1,2,3,4],[5,6,7,8],[9,10,11,12]]' } },
+      { label: '单行', values: { m: '[[1,2,3]]' } },
+      { label: '单列', values: { m: '[[1],[2],[3]]' } },
+      { label: '4 × 2', values: { m: '[[1,2],[3,4],[5,6],[7,8]]' } }
+    ],
+    parse(v) { return { matrix: parseMatrix(v.m, { maxR: 5, maxC: 5, min: -99, max: 99 }) }; },
+    render
+  });
+})();
+</script>
+</body>
+</html>
