@@ -29,7 +29,7 @@ git config core.hooksPath .githooks
 <!-- PROGRESS:START -->
 ## 总进度
 
-`████░░░░░░░░░░░░░░░░` **21 / 100**（21%）　·　🎬 动画 21 个
+`████░░░░░░░░░░░░░░░░` **24 / 100**（24%）　·　🎬 动画 24 个
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
@@ -39,7 +39,7 @@ git config core.hooksPath .githooks
 | [子串](#子串) | 3 / 3 ✅ | 3 |
 | [普通数组](#普通数组) | 5 / 5 ✅ | 5 |
 | [矩阵](#矩阵) | 4 / 4 ✅ | 4 |
-| [链表](#链表) | 0 / 14 |  |
+| [链表](#链表) | 3 / 14 | 3 |
 | [二叉树](#二叉树) | 0 / 15 |  |
 | [图论](#图论) | 0 / 4 |  |
 | [回溯](#回溯) | 0 / 8 |  |
@@ -50,7 +50,7 @@ git config core.hooksPath .githooks
 | [动态规划](#动态规划) | 0 / 10 |  |
 | [多维动态规划](#多维动态规划) | 0 / 5 |  |
 | [技巧](#技巧) | 0 / 5 |  |
-| **合计** | **21 / 100** | **21** |
+| **合计** | **24 / 100** | **24** |
 
 ## 哈希
 
@@ -107,9 +107,9 @@ git config core.hooksPath .githooks
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ⬜ | 160 | [相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/) | 🟢 简单 |  |  |
-| ⬜ | 206 | [反转链表](https://leetcode.cn/problems/reverse-linked-list/) | 🟢 简单 |  |  |
-| ⬜ | 234 | [回文链表](https://leetcode.cn/problems/palindrome-linked-list/) | 🟢 简单 |  |  |
+| ✅ | 160 | [相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/) | 🟢 简单 | [py](<链表Linked List/0160-相交链表.py>) | [🎬](<链表Linked List/0160-相交链表.html>) |
+| ✅ | 206 | [反转链表](https://leetcode.cn/problems/reverse-linked-list/) | 🟢 简单 | [py](<链表Linked List/0206-反转列表.py>) | [🎬](<链表Linked List/0206-反转列表.html>) |
+| ✅ | 234 | [回文链表](https://leetcode.cn/problems/palindrome-linked-list/) | 🟢 简单 | [py](<链表Linked List/0234-回文链表.py>) | [🎬](<链表Linked List/0234-回文链表.html>) |
 | ⬜ | 141 | [环形链表](https://leetcode.cn/problems/linked-list-cycle/) | 🟢 简单 |  |  |
 | ⬜ | 142 | [环形链表 II](https://leetcode.cn/problems/linked-list-cycle-ii/) | 🟡 中等 |  |  |
 | ⬜ | 21 | [合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists/) | 🟢 简单 |  |  |
