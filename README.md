@@ -39,7 +39,7 @@ git config core.hooksPath .githooks
 <!-- PROGRESS:START -->
 ## 总进度
 
-`████░░░░░░░░░░░░░░░░` **24 / 100**（24%）　·　🎬 动画 24 个
+`█████░░░░░░░░░░░░░░░` **27 / 100**（27%）　·　🎬 动画 27 个
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
@@ -49,7 +49,7 @@ git config core.hooksPath .githooks
 | [子串 Substring](#子串-substring) | 3 / 3 ✅ | 3 |
 | [普通数组 Array](#普通数组-array) | 5 / 5 ✅ | 5 |
 | [矩阵 Matrix](#矩阵-matrix) | 4 / 4 ✅ | 4 |
-| [链表 Linked List](#链表-linked-list) | 3 / 14 | 3 |
+| [链表 Linked List](#链表-linked-list) | 6 / 14 | 6 |
 | [二叉树 Binary Tree](#二叉树-binary-tree) | 0 / 15 |  |
 | [图论 Graph](#图论-graph) | 0 / 4 |  |
 | [回溯 Backtracking](#回溯-backtracking) | 0 / 8 |  |
@@ -60,7 +60,7 @@ git config core.hooksPath .githooks
 | [动态规划 Dynamic Programming](#动态规划-dynamic-programming) | 0 / 10 |  |
 | [多维动态规划 Multidimensional DP](#多维动态规划-multidimensional-dp) | 0 / 5 |  |
 | [技巧 Tricks](#技巧-tricks) | 0 / 5 |  |
-| **合计** | **24 / 100** | **24** |
+| **合计** | **27 / 100** | **27** |
 
 ## 哈希 Hash
 
@@ -120,9 +120,9 @@ git config core.hooksPath .githooks
 | ✅ | 160 | [相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/) | 🟢 简单 | [py](<链表 Linked List/0160-相交链表.py>) | [🎬](<链表 Linked List/0160-相交链表.html>) |
 | ✅ | 206 | [反转链表](https://leetcode.cn/problems/reverse-linked-list/) | 🟢 简单 | [py](<链表 Linked List/0206-反转链表.py>) | [🎬](<链表 Linked List/0206-反转链表.html>) |
 | ✅ | 234 | [回文链表](https://leetcode.cn/problems/palindrome-linked-list/) | 🟢 简单 | [py](<链表 Linked List/0234-回文链表.py>) | [🎬](<链表 Linked List/0234-回文链表.html>) |
-| ⬜ | 141 | [环形链表](https://leetcode.cn/problems/linked-list-cycle/) | 🟢 简单 |  |  |
-| ⬜ | 142 | [环形链表 II](https://leetcode.cn/problems/linked-list-cycle-ii/) | 🟡 中等 |  |  |
-| ⬜ | 21 | [合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists/) | 🟢 简单 |  |  |
+| ✅ | 141 | [环形链表](https://leetcode.cn/problems/linked-list-cycle/) | 🟢 简单 | [py](<链表 Linked List/0141-环形链表.py>) | [🎬](<链表 Linked List/0141-环形链表.html>) |
+| ✅ | 142 | [环形链表 II](https://leetcode.cn/problems/linked-list-cycle-ii/) | 🟡 中等 | [py](<链表 Linked List/0142-环形链表II.py>) | [🎬](<链表 Linked List/0142-环形链表II.html>) |
+| ✅ | 21 | [合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists/) | 🟢 简单 | [py](<链表 Linked List/0021-合并两个有序链表.py>) | [🎬](<链表 Linked List/0021-合并两个有序链表.html>) |
 | ⬜ | 2 | [两数相加](https://leetcode.cn/problems/add-two-numbers/) | 🟡 中等 |  |  |
 | ⬜ | 19 | [删除链表的倒数第 N 个结点](https://leetcode.cn/problems/remove-nth-node-from-end-of-list/) | 🟡 中等 |  |  |
 | ⬜ | 24 | [两两交换链表中的节点](https://leetcode.cn/problems/swap-nodes-in-pairs/) | 🟡 中等 |  |  |
