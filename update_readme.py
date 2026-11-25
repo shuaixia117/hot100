@@ -169,7 +169,26 @@ PROBLEMS = [
 # 例如 {"盛水最多的容器": 11}
 ALIASES = {}
 
+# 分类文件夹的英文名：文件夹统一命名为「中文 英文」，例如「双指针 Two Pointers」
+EN = {
+    "哈希": "Hash", "双指针": "Two Pointers", "滑动窗口": "Sliding Window", "子串": "Substring",
+    "普通数组": "Array", "矩阵": "Matrix", "链表": "Linked List", "二叉树": "Binary Tree",
+    "图论": "Graph", "回溯": "Backtracking", "二分查找": "Binary Search", "栈": "Stack",
+    "堆": "Heap", "贪心算法": "Greedy", "动态规划": "Dynamic Programming",
+    "多维动态规划": "Multidimensional DP", "技巧": "Tricks",
+}
+
 CATEGORIES = {cat for cat, _ in PROBLEMS}
+
+
+def folder(cat):
+    """分类对应的文件夹名，例如「双指针 Two Pointers」。"""
+    return f"{cat} {EN[cat]}"
+
+
+def anchor(text):
+    """GitHub 标题锚点：小写、去掉标点、空格换成连字符。"""
+    return re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
 
 
 def norm(s):
@@ -235,11 +254,11 @@ def render(code, anim):
         d = sum(1 for p in ps if p[0] in code)
         a = sum(1 for p in ps if p[0] in anim)
         mark = " ✅" if d == len(ps) else ""
-        out.append(f"| [{cat}](#{cat}) | {d} / {len(ps)}{mark} | {a or ''} |")
+        out.append(f"| [{folder(cat)}](#{anchor(folder(cat))}) | {d} / {len(ps)}{mark} | {a or ''} |")
     out.append(f"| **合计** | **{done_all} / {total}** | **{anim_all}** |")
 
     for cat, ps in PROBLEMS:
-        out += ["", f"## {cat}", "",
+        out += ["", f"## {folder(cat)}", "",
                 "| 状态 | # | 题目 | 难度 | 代码 | 动画 |",
                 "|:-:|--:|---|:-:|:-:|:-:|"]
         for n, title, slug, diff in ps:

@@ -4,13 +4,23 @@
 
 ## 目录约定
 
-每道题的代码和动画放在对应的分类文件夹里，文件名统一为 `四位题号-题名`：
+每道题的代码和动画放在对应的分类文件夹里。文件夹统一命名为 `中文 英文`，文件名统一为 `四位题号-题名`：
 
 ```
-双指针/
+双指针 Two Pointers/
   0042-接雨水.py      ← 题解
   0042-接雨水.html    ← 动画（下载到本地用浏览器打开）
 ```
+
+17 个分类的文件夹名（还没开始的分类，新建文件夹时照着起名）：
+
+| | | | |
+|---|---|---|---|
+| 哈希 Hash | 双指针 Two Pointers | 滑动窗口 Sliding Window | 子串 Substring |
+| 普通数组 Array | 矩阵 Matrix | 链表 Linked List | 二叉树 Binary Tree |
+| 图论 Graph | 回溯 Backtracking | 二分查找 Binary Search | 栈 Stack |
+| 堆 Heap | 贪心算法 Greedy | 动态规划 Dynamic Programming | 多维动态规划 Multidimensional DP |
+| 技巧 Tricks | | | |
 
 ## 更新进度
 
@@ -33,83 +43,83 @@ git config core.hooksPath .githooks
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
-| [哈希](#哈希) | 3 / 3 ✅ | 3 |
-| [双指针](#双指针) | 4 / 4 ✅ | 4 |
-| [滑动窗口](#滑动窗口) | 2 / 2 ✅ | 2 |
-| [子串](#子串) | 3 / 3 ✅ | 3 |
-| [普通数组](#普通数组) | 5 / 5 ✅ | 5 |
-| [矩阵](#矩阵) | 4 / 4 ✅ | 4 |
-| [链表](#链表) | 3 / 14 | 3 |
-| [二叉树](#二叉树) | 0 / 15 |  |
-| [图论](#图论) | 0 / 4 |  |
-| [回溯](#回溯) | 0 / 8 |  |
-| [二分查找](#二分查找) | 0 / 6 |  |
-| [栈](#栈) | 0 / 5 |  |
-| [堆](#堆) | 0 / 3 |  |
-| [贪心算法](#贪心算法) | 0 / 4 |  |
-| [动态规划](#动态规划) | 0 / 10 |  |
-| [多维动态规划](#多维动态规划) | 0 / 5 |  |
-| [技巧](#技巧) | 0 / 5 |  |
+| [哈希 Hash](#哈希-hash) | 3 / 3 ✅ | 3 |
+| [双指针 Two Pointers](#双指针-two-pointers) | 4 / 4 ✅ | 4 |
+| [滑动窗口 Sliding Window](#滑动窗口-sliding-window) | 2 / 2 ✅ | 2 |
+| [子串 Substring](#子串-substring) | 3 / 3 ✅ | 3 |
+| [普通数组 Array](#普通数组-array) | 5 / 5 ✅ | 5 |
+| [矩阵 Matrix](#矩阵-matrix) | 4 / 4 ✅ | 4 |
+| [链表 Linked List](#链表-linked-list) | 3 / 14 | 3 |
+| [二叉树 Binary Tree](#二叉树-binary-tree) | 0 / 15 |  |
+| [图论 Graph](#图论-graph) | 0 / 4 |  |
+| [回溯 Backtracking](#回溯-backtracking) | 0 / 8 |  |
+| [二分查找 Binary Search](#二分查找-binary-search) | 0 / 6 |  |
+| [栈 Stack](#栈-stack) | 0 / 5 |  |
+| [堆 Heap](#堆-heap) | 0 / 3 |  |
+| [贪心算法 Greedy](#贪心算法-greedy) | 0 / 4 |  |
+| [动态规划 Dynamic Programming](#动态规划-dynamic-programming) | 0 / 10 |  |
+| [多维动态规划 Multidimensional DP](#多维动态规划-multidimensional-dp) | 0 / 5 |  |
+| [技巧 Tricks](#技巧-tricks) | 0 / 5 |  |
 | **合计** | **24 / 100** | **24** |
 
-## 哈希
+## 哈希 Hash
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 1 | [两数之和](https://leetcode.cn/problems/two-sum/) | 🟢 简单 | [py](<哈希/0001-两数之和.py>) | [🎬](<哈希/0001-两数之和.html>) |
-| ✅ | 49 | [字母异位词分组](https://leetcode.cn/problems/group-anagrams/) | 🟡 中等 | [py](<哈希/0049-字母异位词分组.py>) | [🎬](<哈希/0049-字母异位词分组.html>) |
-| ✅ | 128 | [最长连续序列](https://leetcode.cn/problems/longest-consecutive-sequence/) | 🟡 中等 | [py](<哈希/0128-最长连续序列.py>) | [🎬](<哈希/0128-最长连续序列.html>) |
+| ✅ | 1 | [两数之和](https://leetcode.cn/problems/two-sum/) | 🟢 简单 | [py](<哈希 Hash/0001-两数之和.py>) | [🎬](<哈希 Hash/0001-两数之和.html>) |
+| ✅ | 49 | [字母异位词分组](https://leetcode.cn/problems/group-anagrams/) | 🟡 中等 | [py](<哈希 Hash/0049-字母异位词分组.py>) | [🎬](<哈希 Hash/0049-字母异位词分组.html>) |
+| ✅ | 128 | [最长连续序列](https://leetcode.cn/problems/longest-consecutive-sequence/) | 🟡 中等 | [py](<哈希 Hash/0128-最长连续序列.py>) | [🎬](<哈希 Hash/0128-最长连续序列.html>) |
 
-## 双指针
-
-| 状态 | # | 题目 | 难度 | 代码 | 动画 |
-|:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 283 | [移动零](https://leetcode.cn/problems/move-zeroes/) | 🟢 简单 | [py](<双指针/0283-移动零.py>) | [🎬](<双指针/0283-移动零.html>) |
-| ✅ | 11 | [盛最多水的容器](https://leetcode.cn/problems/container-with-most-water/) | 🟡 中等 | [py](<双指针/0011-盛最多水的容器.py>) | [🎬](<双指针/0011-盛最多水的容器.html>) |
-| ✅ | 15 | [三数之和](https://leetcode.cn/problems/3sum/) | 🟡 中等 | [py](<双指针/0015-三数之和.py>) | [🎬](<双指针/0015-三数之和.html>) |
-| ✅ | 42 | [接雨水](https://leetcode.cn/problems/trapping-rain-water/) | 🔴 困难 | [py](<双指针/0042-接雨水.py>) | [🎬](<双指针/0042-接雨水.html>) |
-
-## 滑动窗口
+## 双指针 Two Pointers
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 🟡 中等 | [py](<滑动窗口/0003-无重复字符的最长子串.py>) | [🎬](<滑动窗口/0003-无重复字符的最长子串.html>) |
-| ✅ | 438 | [找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 🟡 中等 | [py](<滑动窗口/0438-找到字符串中所有字母异位词.py>) | [🎬](<滑动窗口/0438-找到字符串中所有字母异位词.html>) |
+| ✅ | 283 | [移动零](https://leetcode.cn/problems/move-zeroes/) | 🟢 简单 | [py](<双指针 Two Pointers/0283-移动零.py>) | [🎬](<双指针 Two Pointers/0283-移动零.html>) |
+| ✅ | 11 | [盛最多水的容器](https://leetcode.cn/problems/container-with-most-water/) | 🟡 中等 | [py](<双指针 Two Pointers/0011-盛最多水的容器.py>) | [🎬](<双指针 Two Pointers/0011-盛最多水的容器.html>) |
+| ✅ | 15 | [三数之和](https://leetcode.cn/problems/3sum/) | 🟡 中等 | [py](<双指针 Two Pointers/0015-三数之和.py>) | [🎬](<双指针 Two Pointers/0015-三数之和.html>) |
+| ✅ | 42 | [接雨水](https://leetcode.cn/problems/trapping-rain-water/) | 🔴 困难 | [py](<双指针 Two Pointers/0042-接雨水.py>) | [🎬](<双指针 Two Pointers/0042-接雨水.html>) |
 
-## 子串
-
-| 状态 | # | 题目 | 难度 | 代码 | 动画 |
-|:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 560 | [和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) | 🟡 中等 | [py](<子串/0560-和为K的子数组.py>) | [🎬](<子串/0560-和为K的子数组.html>) |
-| ✅ | 239 | [滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/) | 🔴 困难 | [py](<子串/0239-滑动窗口最大值.py>) | [🎬](<子串/0239-滑动窗口最大值.html>) |
-| ✅ | 76 | [最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/) | 🔴 困难 | [py](<子串/0076-最小覆盖子串.py>) | [🎬](<子串/0076-最小覆盖子串.html>) |
-
-## 普通数组
+## 滑动窗口 Sliding Window
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 53 | [最大子数组和](https://leetcode.cn/problems/maximum-subarray/) | 🟡 中等 | [py](<普通数组/0053-最大子数组和.py>) | [🎬](<普通数组/0053-最大子数组和.html>) |
-| ✅ | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 🟡 中等 | [py](<普通数组/0056-合并区间.py>) | [🎬](<普通数组/0056-合并区间.html>) |
-| ✅ | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 🟡 中等 | [py](<普通数组/0189-轮转数组.py>) | [🎬](<普通数组/0189-轮转数组.html>) |
-| ✅ | 238 | [除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 🟡 中等 | [py](<普通数组/0238-除自身以外数组的乘积.py>) | [🎬](<普通数组/0238-除自身以外数组的乘积.html>) |
-| ✅ | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 🔴 困难 | [py](<普通数组/0041-缺失的第一个正数.py>) | [🎬](<普通数组/0041-缺失的第一个正数.html>) |
+| ✅ | 3 | [无重复字符的最长子串](https://leetcode.cn/problems/longest-substring-without-repeating-characters/) | 🟡 中等 | [py](<滑动窗口 Sliding Window/0003-无重复字符的最长子串.py>) | [🎬](<滑动窗口 Sliding Window/0003-无重复字符的最长子串.html>) |
+| ✅ | 438 | [找到字符串中所有字母异位词](https://leetcode.cn/problems/find-all-anagrams-in-a-string/) | 🟡 中等 | [py](<滑动窗口 Sliding Window/0438-找到字符串中所有字母异位词.py>) | [🎬](<滑动窗口 Sliding Window/0438-找到字符串中所有字母异位词.html>) |
 
-## 矩阵
+## 子串 Substring
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 73 | [矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes/) | 🟡 中等 | [py](<矩阵/0073-矩阵置零.py>) | [🎬](<矩阵/0073-矩阵置零.html>) |
-| ✅ | 54 | [螺旋矩阵](https://leetcode.cn/problems/spiral-matrix/) | 🟡 中等 | [py](<矩阵/0054-螺旋矩阵.py>) | [🎬](<矩阵/0054-螺旋矩阵.html>) |
-| ✅ | 48 | [旋转图像](https://leetcode.cn/problems/rotate-image/) | 🟡 中等 | [py](<矩阵/0048-旋转图像.py>) | [🎬](<矩阵/0048-旋转图像.html>) |
-| ✅ | 240 | [搜索二维矩阵 II](https://leetcode.cn/problems/search-a-2d-matrix-ii/) | 🟡 中等 | [py](<矩阵/0240-搜索二维矩阵II.py>) | [🎬](<矩阵/0240-搜索二维矩阵II.html>) |
+| ✅ | 560 | [和为 K 的子数组](https://leetcode.cn/problems/subarray-sum-equals-k/) | 🟡 中等 | [py](<子串 Substring/0560-和为K的子数组.py>) | [🎬](<子串 Substring/0560-和为K的子数组.html>) |
+| ✅ | 239 | [滑动窗口最大值](https://leetcode.cn/problems/sliding-window-maximum/) | 🔴 困难 | [py](<子串 Substring/0239-滑动窗口最大值.py>) | [🎬](<子串 Substring/0239-滑动窗口最大值.html>) |
+| ✅ | 76 | [最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/) | 🔴 困难 | [py](<子串 Substring/0076-最小覆盖子串.py>) | [🎬](<子串 Substring/0076-最小覆盖子串.html>) |
 
-## 链表
+## 普通数组 Array
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ✅ | 160 | [相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/) | 🟢 简单 | [py](<链表Linked List/0160-相交链表.py>) | [🎬](<链表Linked List/0160-相交链表.html>) |
-| ✅ | 206 | [反转链表](https://leetcode.cn/problems/reverse-linked-list/) | 🟢 简单 | [py](<链表Linked List/0206-反转列表.py>) | [🎬](<链表Linked List/0206-反转列表.html>) |
-| ✅ | 234 | [回文链表](https://leetcode.cn/problems/palindrome-linked-list/) | 🟢 简单 | [py](<链表Linked List/0234-回文链表.py>) | [🎬](<链表Linked List/0234-回文链表.html>) |
+| ✅ | 53 | [最大子数组和](https://leetcode.cn/problems/maximum-subarray/) | 🟡 中等 | [py](<普通数组 Array/0053-最大子数组和.py>) | [🎬](<普通数组 Array/0053-最大子数组和.html>) |
+| ✅ | 56 | [合并区间](https://leetcode.cn/problems/merge-intervals/) | 🟡 中等 | [py](<普通数组 Array/0056-合并区间.py>) | [🎬](<普通数组 Array/0056-合并区间.html>) |
+| ✅ | 189 | [轮转数组](https://leetcode.cn/problems/rotate-array/) | 🟡 中等 | [py](<普通数组 Array/0189-轮转数组.py>) | [🎬](<普通数组 Array/0189-轮转数组.html>) |
+| ✅ | 238 | [除自身以外数组的乘积](https://leetcode.cn/problems/product-of-array-except-self/) | 🟡 中等 | [py](<普通数组 Array/0238-除自身以外数组的乘积.py>) | [🎬](<普通数组 Array/0238-除自身以外数组的乘积.html>) |
+| ✅ | 41 | [缺失的第一个正数](https://leetcode.cn/problems/first-missing-positive/) | 🔴 困难 | [py](<普通数组 Array/0041-缺失的第一个正数.py>) | [🎬](<普通数组 Array/0041-缺失的第一个正数.html>) |
+
+## 矩阵 Matrix
+
+| 状态 | # | 题目 | 难度 | 代码 | 动画 |
+|:-:|--:|---|:-:|:-:|:-:|
+| ✅ | 73 | [矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes/) | 🟡 中等 | [py](<矩阵 Matrix/0073-矩阵置零.py>) | [🎬](<矩阵 Matrix/0073-矩阵置零.html>) |
+| ✅ | 54 | [螺旋矩阵](https://leetcode.cn/problems/spiral-matrix/) | 🟡 中等 | [py](<矩阵 Matrix/0054-螺旋矩阵.py>) | [🎬](<矩阵 Matrix/0054-螺旋矩阵.html>) |
+| ✅ | 48 | [旋转图像](https://leetcode.cn/problems/rotate-image/) | 🟡 中等 | [py](<矩阵 Matrix/0048-旋转图像.py>) | [🎬](<矩阵 Matrix/0048-旋转图像.html>) |
+| ✅ | 240 | [搜索二维矩阵 II](https://leetcode.cn/problems/search-a-2d-matrix-ii/) | 🟡 中等 | [py](<矩阵 Matrix/0240-搜索二维矩阵II.py>) | [🎬](<矩阵 Matrix/0240-搜索二维矩阵II.html>) |
+
+## 链表 Linked List
+
+| 状态 | # | 题目 | 难度 | 代码 | 动画 |
+|:-:|--:|---|:-:|:-:|:-:|
+| ✅ | 160 | [相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/) | 🟢 简单 | [py](<链表 Linked List/0160-相交链表.py>) | [🎬](<链表 Linked List/0160-相交链表.html>) |
+| ✅ | 206 | [反转链表](https://leetcode.cn/problems/reverse-linked-list/) | 🟢 简单 | [py](<链表 Linked List/0206-反转链表.py>) | [🎬](<链表 Linked List/0206-反转链表.html>) |
+| ✅ | 234 | [回文链表](https://leetcode.cn/problems/palindrome-linked-list/) | 🟢 简单 | [py](<链表 Linked List/0234-回文链表.py>) | [🎬](<链表 Linked List/0234-回文链表.html>) |
 | ⬜ | 141 | [环形链表](https://leetcode.cn/problems/linked-list-cycle/) | 🟢 简单 |  |  |
 | ⬜ | 142 | [环形链表 II](https://leetcode.cn/problems/linked-list-cycle-ii/) | 🟡 中等 |  |  |
 | ⬜ | 21 | [合并两个有序链表](https://leetcode.cn/problems/merge-two-sorted-lists/) | 🟢 简单 |  |  |
@@ -122,7 +132,7 @@ git config core.hooksPath .githooks
 | ⬜ | 23 | [合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists/) | 🔴 困难 |  |  |
 | ⬜ | 146 | [LRU 缓存](https://leetcode.cn/problems/lru-cache/) | 🟡 中等 |  |  |
 
-## 二叉树
+## 二叉树 Binary Tree
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -142,7 +152,7 @@ git config core.hooksPath .githooks
 | ⬜ | 236 | [二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/) | 🟡 中等 |  |  |
 | ⬜ | 124 | [二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) | 🔴 困难 |  |  |
 
-## 图论
+## 图论 Graph
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -151,7 +161,7 @@ git config core.hooksPath .githooks
 | ⬜ | 207 | [课程表](https://leetcode.cn/problems/course-schedule/) | 🟡 中等 |  |  |
 | ⬜ | 208 | [实现 Trie (前缀树)](https://leetcode.cn/problems/implement-trie-prefix-tree/) | 🟡 中等 |  |  |
 
-## 回溯
+## 回溯 Backtracking
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -164,7 +174,7 @@ git config core.hooksPath .githooks
 | ⬜ | 131 | [分割回文串](https://leetcode.cn/problems/palindrome-partitioning/) | 🟡 中等 |  |  |
 | ⬜ | 51 | [N 皇后](https://leetcode.cn/problems/n-queens/) | 🔴 困难 |  |  |
 
-## 二分查找
+## 二分查找 Binary Search
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -175,7 +185,7 @@ git config core.hooksPath .githooks
 | ⬜ | 153 | [寻找旋转排序数组中的最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/) | 🟡 中等 |  |  |
 | ⬜ | 4 | [寻找两个正序数组的中位数](https://leetcode.cn/problems/median-of-two-sorted-arrays/) | 🔴 困难 |  |  |
 
-## 栈
+## 栈 Stack
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -185,7 +195,7 @@ git config core.hooksPath .githooks
 | ⬜ | 739 | [每日温度](https://leetcode.cn/problems/daily-temperatures/) | 🟡 中等 |  |  |
 | ⬜ | 84 | [柱状图中最大的矩形](https://leetcode.cn/problems/largest-rectangle-in-histogram/) | 🔴 困难 |  |  |
 
-## 堆
+## 堆 Heap
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -193,7 +203,7 @@ git config core.hooksPath .githooks
 | ⬜ | 347 | [前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/) | 🟡 中等 |  |  |
 | ⬜ | 295 | [数据流的中位数](https://leetcode.cn/problems/find-median-from-data-stream/) | 🔴 困难 |  |  |
 
-## 贪心算法
+## 贪心算法 Greedy
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -202,7 +212,7 @@ git config core.hooksPath .githooks
 | ⬜ | 45 | [跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) | 🟡 中等 |  |  |
 | ⬜ | 763 | [划分字母区间](https://leetcode.cn/problems/partition-labels/) | 🟡 中等 |  |  |
 
-## 动态规划
+## 动态规划 Dynamic Programming
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -217,7 +227,7 @@ git config core.hooksPath .githooks
 | ⬜ | 416 | [分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum/) | 🟡 中等 |  |  |
 | ⬜ | 32 | [最长有效括号](https://leetcode.cn/problems/longest-valid-parentheses/) | 🔴 困难 |  |  |
 
-## 多维动态规划
+## 多维动态规划 Multidimensional DP
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
@@ -227,7 +237,7 @@ git config core.hooksPath .githooks
 | ⬜ | 1143 | [最长公共子序列](https://leetcode.cn/problems/longest-common-subsequence/) | 🟡 中等 |  |  |
 | ⬜ | 72 | [编辑距离](https://leetcode.cn/problems/edit-distance/) | 🟡 中等 |  |  |
 
-## 技巧
+## 技巧 Tricks
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
