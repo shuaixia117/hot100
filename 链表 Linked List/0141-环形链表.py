@@ -4,7 +4,8 @@ from typing import Optional                           # 导入 Optional，表示
 class ListNode:                                       # 链表节点类（本题 LeetCode 提供的版本）
     def __init__(self, x):                            # 构造函数，x 是节点的值
         self.val = x                                  # 保存节点的值
-        self.next = None                              # 指向下一个节点，默认没有class Solution:class Solution:
+        self.next = None                              # 指向下一个节点，默认没有class Solution:
+class Solution:
 # LeetCode 要求的解题类
     def hasCycle(self, head: Optional[ListNode]) -> bool:  # 输入头节点，返回是否有环
         slow = fast = head                            # 快慢指针都从头节点出发

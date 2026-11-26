@@ -8,8 +8,7 @@ class ListNode:                                       # 链表节点类（LeetCo
 
 class Solution:                                       # LeetCode 要求的解题类
     def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:  # 返回合并后的头节点
-        dummy = ListNode()                            # 哑节点：新链表的临时挂钩，本身的值没用
-        tail = dummy                                  # tail 始终指向新链表的最后一个节点
+        tail = dummy = ListNode()                            # 哑节点：新链表的临时挂钩，本身的值没用 # tail 始终指向新链表的最后一个节点
         while list1 and list2:                        # 两条链表都还有节点时，才需要比较
             if list1.val <= list2.val:                # list1 当前节点更小（相等时取哪个都对）
                 tail.next = list1                     # 把 list1 的当前节点接到新链表尾巴上
@@ -18,5 +17,5 @@ class Solution:                                       # LeetCode 要求的解题
                 tail.next = list2                     # 把 list2 的当前节点接到新链表尾巴上
                 list2 = list2.next                    # list2 往后走一步
             tail = tail.next                          # tail 移到新链表的新尾巴
-        tail.next = list1 if list1 else list2         # 至少一条已经空了，把没空的那条整条接上
+        tail.next = list1 or list2                    # 至少一条已经空了，把没空的那条整条接上
         return dummy.next                             # 跳过哑节点，返回真正的头节点
