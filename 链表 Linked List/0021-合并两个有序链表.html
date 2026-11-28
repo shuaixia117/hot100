@@ -336,9 +336,18 @@ p.tryfirst{color:var(--muted);font-size:.92rem}
     <div class="v">
       <p><code>tail.next = list1</code> 是把 list1 当前这个<b>节点本身</b>接过来，并不新建节点。所以合并后，原来的节点被重新串了起来，额外空间是 O(1)。</p>
     </div>
-    <div class="k">条件表达式</div>
+    <div class="k">连续赋值<small>tail = dummy = ...</small></div>
     <div class="v">
-      <p><code>tail.next = list1 if list1 else list2</code>：list1 还有节点就接 list1，否则接 list2。两条都空时接的是 None，也没问题。</p>
+      <p><code>tail = dummy = ListNode()</code> 只创建了<b>一个</b>节点，dummy 和 tail 两个名字都指向它。之后 tail 往后挪，dummy 留在原地，所以最后还能通过 dummy.next 找到新链表的头。</p>
+    </div>
+    <div class="k">x or y<small>返回第一个“真”的值</small></div>
+    <div class="v">
+      <p><code>list1 or list2</code>：list1 不是 None 就得到 list1，否则得到 list2。它和 <code>list1 if list1 else list2</code> 效果一样，更短。两条都空时结果是 None，也没问题。</p>
+<pre class="py">
+None or node2     # node2
+node1 or node2    # node1
+None or None      # None
+</pre>
     </div>
   </div>
 </section>
@@ -373,7 +382,7 @@ p.tryfirst{color:var(--muted);font-size:.92rem}
   </div>
   <div class="pit">
     <h3>循环结束后没有接上剩余部分</h3>
-    <p>while 在任意一条走完时就停了，另一条可能还剩好几个节点。少了 <code>tail.next = list1 if list1 else list2</code>，这些节点就丢了。</p>
+    <p>while 在任意一条走完时就停了，另一条可能还剩好几个节点。少了 <code>tail.next = list1 or list2</code>，这些节点就丢了。</p>
   </div>
   <div class="pit">
     <h3>返回了 dummy</h3>
@@ -749,8 +758,7 @@ class ListNode:                                       # 链表节点类（LeetCo
 
 class Solution:                                       # LeetCode 要求的解题类
     def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:  # 返回合并后的头节点
-        dummy = ListNode()                            # 哑节点：新链表的临时挂钩，本身的值没用 @@dummy
-        tail = dummy                                  # tail 始终指向新链表的最后一个节点 @@tail
+        tail = dummy = ListNode()                            # 哑节点：新链表的临时挂钩，本身的值没用 # tail 始终指向新链表的最后一个节点 @@init
         while list1 and list2:                        # 两条链表都还有节点时，才需要比较 @@while
             if list1.val <= list2.val:                # list1 当前节点更小（相等时取哪个都对） @@if
                 tail.next = list1                     # 把 list1 的当前节点接到新链表尾巴上 @@l1
@@ -759,7 +767,7 @@ class Solution:                                       # LeetCode 要求的解题
                 tail.next = list2                     # 把 list2 的当前节点接到新链表尾巴上 @@l2
                 list2 = list2.next                    # list2 往后走一步 @@a2
             tail = tail.next                          # tail 移到新链表的新尾巴 @@tl
-        tail.next = list1 if list1 else list2         # 至少一条已经空了，把没空的那条整条接上 @@rest
+        tail.next = list1 or list2                    # 至少一条已经空了，把没空的那条整条接上 @@rest
         return dummy.next                             # 跳过哑节点，返回真正的头节点 @@ret
 `;
   // ---- 链表视图（各链表题共用） ----
@@ -783,7 +791,10 @@ class Solution:                                       # LeetCode 要求的解题
       const st = 'fill:none;stroke:var(--' + (on ? 'accent' : 'muted') + ');stroke-width:' + (on ? 2.6 : 1.8);
       const mk = 'url(#lv-ah' + (on ? '2' : '') + ')';
       let d;
-      if (t.x > nd.x || t.y !== nd.y) {
+      if (t.x < nd.x && t.y !== nd.y) {
+        const x1 = sx + 12, y1 = t.y < nd.y ? sy : sy + H, x2 = tx + W + 2, y2 = ty + H / 2;
+        d = 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2;
+      } else if (t.x > nd.x || t.y !== nd.y) {
         const x1 = sx + W - 11, y1 = sy + H / 2, x2 = t.x > nd.x ? tx - 2 : tx + W / 2, y2 = t.x > nd.x ? ty + H / 2 : (ty > sy ? ty - 2 : ty + H + 2);
         d = 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2;
       } else {
@@ -838,10 +849,8 @@ class Solution:                                       # LeetCode 要求的解题
       if (tail) vars.tail = raw(tail);
       S.push({ line, desc, vars: E.clone(vars), viz: E.clone(Object.assign({ next, list1, list2, tail, dummy, merged }, viz)) });
     };
-    dummy = 'd';
-    push('dummy', '创建哑节点 <code>dummy</code>（值是 0，没有用），新链表就挂在它后面。', {});
-    tail = 'd';
-    push('tail', '<code>tail = dummy</code>：新链表现在只有哑节点，它就是尾巴。', {});
+    dummy = 'd'; tail = 'd';
+    push('init', '<code>tail = dummy = ListNode()</code>：创建一个哑节点（值是 0，没有用），<code>dummy</code> 和 <code>tail</code> 两个名字指向<b>同一个</b>节点。新链表挂在它后面，现在只有它，它就是尾巴。', {});
     for (;;) {
       if (!(list1 && list2)) {
         push('while', (list1 === null && list2 === null ? 'list1 和 list2 都' : (list1 === null ? '<code>list1</code> ' : '<code>list2</code> ')) + '是 None，不需要再比较了，循环结束。', {});
@@ -867,7 +876,7 @@ class Solution:                                       # LeetCode 要求的解题
     const rest = list1 ? list1 : list2;
     next[tail] = rest;
     let r = rest; while (r) { merged.push(r); r = next[r]; }
-    push('rest', rest === null ? '两条都空了，<code>tail.next = None</code>。' : '<code>tail.next = ' + (list1 ? 'list1' : 'list2') + '</code>：把剩下的 ' + nm(rest) + ' 开头的整段直接接上，不用再一个个比较。', { hl: tail });
+    push('rest', rest === null ? '两条都空了，<code>list1 or list2</code> 的结果是 None，<code>tail.next = None</code>。' : '<code>tail.next = list1 or list2</code>：' + (list1 ? 'list1' : 'list1 是 None，所以取 list2') + '，把剩下的 ' + nm(rest) + ' 开头的整段直接接上，不用再一个个比较。', { hl: tail });
     const out = []; let h = next.d; while (h) { out.push(N[h].val); h = next[h]; }
     push('ret', '返回 <code>dummy.next</code>：' + (out.length ? out.join(' → ') + ' → None。' : 'None，两条都是空链表。'), { done: true });
     S[S.length - 1].result = out;

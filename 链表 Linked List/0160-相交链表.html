@@ -778,7 +778,10 @@ class Solution:                                       # LeetCode 要求的解题
       const st = 'fill:none;stroke:var(--' + (on ? 'accent' : 'muted') + ');stroke-width:' + (on ? 2.6 : 1.8);
       const mk = 'url(#lv-ah' + (on ? '2' : '') + ')';
       let d;
-      if (t.x > nd.x || t.y !== nd.y) {
+      if (t.x < nd.x && t.y !== nd.y) {
+        const x1 = sx + 12, y1 = t.y < nd.y ? sy : sy + H, x2 = tx + W + 2, y2 = ty + H / 2;
+        d = 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2;
+      } else if (t.x > nd.x || t.y !== nd.y) {
         const x1 = sx + W - 11, y1 = sy + H / 2, x2 = t.x > nd.x ? tx - 2 : tx + W / 2, y2 = t.x > nd.x ? ty + H / 2 : (ty > sy ? ty - 2 : ty + H + 2);
         d = 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2;
       } else {

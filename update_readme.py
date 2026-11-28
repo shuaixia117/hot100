@@ -214,7 +214,7 @@ def match(stem):
 
 
 def scan():
-    code, anim, unmatched = {}, {}, []
+    code, anim, unmatched, empty = {}, {}, [], []
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for f in sorted(filenames):
@@ -226,9 +226,12 @@ def scan():
             if n is None:
                 unmatched.append(rel)
                 continue
+            if ext == ".py" and not open(os.path.join(dirpath, f), encoding="utf-8").read().strip():
+                empty.append(rel)  # 空文件只是占位，不算完成
+                continue
             target = code if ext == ".py" else anim
             target.setdefault(n, []).append(rel)
-    return code, anim, unmatched
+    return code, anim, unmatched, empty
 
 
 def link(label, path):
@@ -278,7 +281,7 @@ DEFAULT_HEADER = """# LeetCode Hot 100
 
 
 def main():
-    code, anim, unmatched = scan()
+    code, anim, unmatched, empty = scan()
     block = f"{START}\n{render(code, anim)}\n{END}"
 
     old = open(README, encoding="utf-8").read() if os.path.exists(README) else ""
@@ -296,6 +299,10 @@ def main():
 
     total = sum(len(ps) for _, ps in PROBLEMS)
     print(f"题解 {len(code)} / {total}，动画 {len(anim)} 个")
+    if empty:
+        print("\n📝 以下题解文件还是空的，暂不计入进度:")
+        for p in empty:
+            print("   ", p)
     if unmatched:
         print("\n⚠️  以下文件没匹配到任何题目，检查一下文件名（或在 ALIASES 里加别名）:")
         for p in unmatched:
