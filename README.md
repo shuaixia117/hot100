@@ -39,7 +39,7 @@ git config core.hooksPath .githooks
 <!-- PROGRESS:START -->
 ## 总进度
 
-`██████░░░░░░░░░░░░░░` **30 / 100**（30%）　·　🎬 动画 30 个
+`███████░░░░░░░░░░░░░` **35 / 100**（35%）　·　🎬 动画 35 个
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
@@ -49,7 +49,7 @@ git config core.hooksPath .githooks
 | [子串 Substring](#子串-substring) | 3 / 3 ✅ | 3 |
 | [普通数组 Array](#普通数组-array) | 5 / 5 ✅ | 5 |
 | [矩阵 Matrix](#矩阵-matrix) | 4 / 4 ✅ | 4 |
-| [链表 Linked List](#链表-linked-list) | 9 / 14 | 9 |
+| [链表 Linked List](#链表-linked-list) | 14 / 14 ✅ | 14 |
 | [二叉树 Binary Tree](#二叉树-binary-tree) | 0 / 15 |  |
 | [图论 Graph](#图论-graph) | 0 / 4 |  |
 | [回溯 Backtracking](#回溯-backtracking) | 0 / 8 |  |
@@ -60,7 +60,7 @@ git config core.hooksPath .githooks
 | [动态规划 Dynamic Programming](#动态规划-dynamic-programming) | 0 / 10 |  |
 | [多维动态规划 Multidimensional DP](#多维动态规划-multidimensional-dp) | 0 / 5 |  |
 | [技巧 Tricks](#技巧-tricks) | 0 / 5 |  |
-| **合计** | **30 / 100** | **30** |
+| **合计** | **35 / 100** | **35** |
 
 ## 哈希 Hash
 
@@ -126,11 +126,11 @@ git config core.hooksPath .githooks
 | ✅ | 2 | [两数相加](https://leetcode.cn/problems/add-two-numbers/) | 🟡 中等 | [py](<链表 Linked List/0002-两数相加.py>) | [🎬](<链表 Linked List/0002-两数相加.html>) |
 | ✅ | 19 | [删除链表的倒数第 N 个结点](https://leetcode.cn/problems/remove-nth-node-from-end-of-list/) | 🟡 中等 | [py](<链表 Linked List/0019-删除链表的倒数第N个结点.py>) | [🎬](<链表 Linked List/0019-删除链表的倒数第N个结点.html>) |
 | ✅ | 24 | [两两交换链表中的节点](https://leetcode.cn/problems/swap-nodes-in-pairs/) | 🟡 中等 | [py](<链表 Linked List/0024-两两交换链表中的节点.py>) | [🎬](<链表 Linked List/0024-两两交换链表中的节点.html>) |
-| ⬜ | 25 | [K 个一组翻转链表](https://leetcode.cn/problems/reverse-nodes-in-k-group/) | 🔴 困难 |  |  |
-| ⬜ | 138 | [随机链表的复制](https://leetcode.cn/problems/copy-list-with-random-pointer/) | 🟡 中等 |  |  |
-| ⬜ | 148 | [排序链表](https://leetcode.cn/problems/sort-list/) | 🟡 中等 |  |  |
-| ⬜ | 23 | [合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists/) | 🔴 困难 |  |  |
-| ⬜ | 146 | [LRU 缓存](https://leetcode.cn/problems/lru-cache/) | 🟡 中等 |  |  |
+| ✅ | 25 | [K 个一组翻转链表](https://leetcode.cn/problems/reverse-nodes-in-k-group/) | 🔴 困难 | [py](<链表 Linked List/0025-K个一组翻转链表.py>) | [🎬](<链表 Linked List/0025-K个一组翻转链表.html>) |
+| ✅ | 138 | [随机链表的复制](https://leetcode.cn/problems/copy-list-with-random-pointer/) | 🟡 中等 | [py](<链表 Linked List/0138-随机链表的复制.py>) | [🎬](<链表 Linked List/0138-随机链表的复制.html>) |
+| ✅ | 148 | [排序链表](https://leetcode.cn/problems/sort-list/) | 🟡 中等 | [py](<链表 Linked List/0148-排序链表.py>) | [🎬](<链表 Linked List/0148-排序链表.html>) |
+| ✅ | 23 | [合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists/) | 🔴 困难 | [py](<链表 Linked List/0023-合并K个升序链表.py>) | [🎬](<链表 Linked List/0023-合并K个升序链表.html>) |
+| ✅ | 146 | [LRU 缓存](https://leetcode.cn/problems/lru-cache/) | 🟡 中等 | [py](<链表 Linked List/0146-LRU缓存.py>) | [🎬](<链表 Linked List/0146-LRU缓存.html>) |
 
 ## 二叉树 Binary Tree
 

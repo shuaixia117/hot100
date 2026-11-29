@@ -775,15 +775,21 @@ class Solution:                                       # LeetCode 要求的解题
   // o.ptrs: { id: [{label, c}] }，o.hlEdge: 要高亮的边的起点 id 列表，o.nonePtrs: 指向 None 的指针名
   function listView(nodes, o) {
     o = o || {};
-    const SX = 96, SY = 104, W = 66, H = 44, PAD = 8, TP = 30;
+    const SX = 96, SY = 104, W = 66, H = 44, PAD = 8;
     const byId = {};
     nodes.forEach(nd => { byId[nd.id] = nd; });
+    // 同一排往右跳过中间节点的边，要从上方绕过去
+    const blocked = (a, b) => nodes.some(m => m.y === a.y && m.x > Math.min(a.x, b.x) && m.x < Math.max(a.x, b.x));
+    const extra = o.extraEdges || [];
+    const needHigh = nodes.some(nd => byId[nd.next] && byId[nd.next].y === nd.y && byId[nd.next].x > nd.x + 1 && blocked(nd, byId[nd.next])) || extra.some(e => e.side !== 'below');
+    const TP = needHigh ? 74 : 30, BP = extra.some(e => e.side === 'below') ? 56 : 0;
     const maxX = Math.max(0, ...nodes.map(nd => nd.x)), maxY = Math.max(0, ...nodes.map(nd => nd.y));
-    const width = (maxX + 1) * SX + PAD * 2, height = TP + (maxY + 1) * SY - 20;
+    const width = (maxX + 1) * SX + PAD * 2, height = TP + (maxY + 1) * SY + 8 + BP;
     const hl = new Set(o.hlEdge || []);
     let svg = '<svg width="' + width + '" height="' + height + '" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none">' +
       '<defs><marker id="lv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>' +
-      '<marker id="lv-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>';
+      '<marker id="lv-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>' +
+      '<marker id="lv-ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--p-c)"/></marker></defs>';
     nodes.forEach(nd => {
       if (nd.next === null || nd.next === undefined || !byId[nd.next]) return;
       const t = byId[nd.next], on = hl.has(nd.id);
@@ -791,7 +797,10 @@ class Solution:                                       # LeetCode 要求的解题
       const st = 'fill:none;stroke:var(--' + (on ? 'accent' : 'muted') + ');stroke-width:' + (on ? 2.6 : 1.8);
       const mk = 'url(#lv-ah' + (on ? '2' : '') + ')';
       let d;
-      if (t.x < nd.x && t.y !== nd.y) {
+      if (t.y === nd.y && t.x > nd.x + 1 && blocked(nd, t)) {
+        const x1 = sx + W - 11, y1 = sy - 1, x2 = tx + W / 2 - 8, y2 = ty - 2, cy = sy - 64;
+        d = 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + cy + ' ' + x2 + ',' + cy + ' ' + x2 + ',' + y2;
+      } else if (t.x < nd.x && t.y !== nd.y) {
         const x1 = sx + 12, y1 = t.y < nd.y ? sy : sy + H, x2 = tx + W + 2, y2 = ty + H / 2;
         d = 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2;
       } else if (t.x > nd.x || t.y !== nd.y) {
@@ -802,6 +811,16 @@ class Solution:                                       # LeetCode 要求的解题
         d = 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + cy + ' ' + x2 + ',' + cy + ' ' + x2 + ',' + y2;
       }
       svg += '<path d="' + d + '" style="' + st + '" marker-end="' + mk + '"/>';
+    });
+    extra.forEach(e => {
+      const f = byId[e.from], t = byId[e.to];
+      if (!f || !t) return;
+      const fx = PAD + f.x * SX + W / 2 - 6, tx2 = PAD + t.x * SX + W / 2 + 6, dx = Math.abs(f.x - t.x);
+      const below = e.side === 'below';
+      const fy = TP + f.y * SY + (below ? H + 1 : -1), ty2 = TP + t.y * SY + (below ? H + 2 : -2);
+      const cy = below ? Math.max(fy, ty2) + 18 + Math.min(32, dx * 9) : Math.min(fy, ty2) - 18 - Math.min(48, dx * 12);
+      const loop = f === t ? (below ? ' C' + (fx - 30) + ',' + (cy + 10) + ' ' + (tx2 + 30) + ',' + (cy + 10) + ' ' : ' C' + (fx - 30) + ',' + (cy - 10) + ' ' + (tx2 + 30) + ',' + (cy - 10) + ' ') : ' C' + fx + ',' + cy + ' ' + tx2 + ',' + cy + ' ';
+      svg += '<path d="M' + fx + ',' + fy + loop + tx2 + ',' + ty2 + '" style="fill:none;stroke:var(--' + (e.c || 'p-c') + ');stroke-width:' + (e.on ? 2.4 : 1.5) + ';stroke-dasharray:5 4;opacity:' + (e.on ? 1 : 0.8) + '" marker-end="url(#lv-ah3)"/>';
     });
     svg += '</svg>';
     let html = '<div style="position:relative;width:' + width + 'px;height:' + height + 'px;margin-bottom:4px">' + svg;
