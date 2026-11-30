@@ -39,7 +39,7 @@ git config core.hooksPath .githooks
 <!-- PROGRESS:START -->
 ## 总进度
 
-`███████░░░░░░░░░░░░░` **35 / 100**（35%）　·　🎬 动画 35 个
+`██████████░░░░░░░░░░` **50 / 100**（50%）　·　🎬 动画 50 个
 
 | 分类 | 已完成 | 动画 |
 |---|:-:|:-:|
@@ -50,7 +50,7 @@ git config core.hooksPath .githooks
 | [普通数组 Array](#普通数组-array) | 5 / 5 ✅ | 5 |
 | [矩阵 Matrix](#矩阵-matrix) | 4 / 4 ✅ | 4 |
 | [链表 Linked List](#链表-linked-list) | 14 / 14 ✅ | 14 |
-| [二叉树 Binary Tree](#二叉树-binary-tree) | 0 / 15 |  |
+| [二叉树 Binary Tree](#二叉树-binary-tree) | 15 / 15 ✅ | 15 |
 | [图论 Graph](#图论-graph) | 0 / 4 |  |
 | [回溯 Backtracking](#回溯-backtracking) | 0 / 8 |  |
 | [二分查找 Binary Search](#二分查找-binary-search) | 0 / 6 |  |
@@ -60,7 +60,7 @@ git config core.hooksPath .githooks
 | [动态规划 Dynamic Programming](#动态规划-dynamic-programming) | 0 / 10 |  |
 | [多维动态规划 Multidimensional DP](#多维动态规划-multidimensional-dp) | 0 / 5 |  |
 | [技巧 Tricks](#技巧-tricks) | 0 / 5 |  |
-| **合计** | **35 / 100** | **35** |
+| **合计** | **50 / 100** | **50** |
 
 ## 哈希 Hash
 
@@ -136,21 +136,21 @@ git config core.hooksPath .githooks
 
 | 状态 | # | 题目 | 难度 | 代码 | 动画 |
 |:-:|--:|---|:-:|:-:|:-:|
-| ⬜ | 94 | [二叉树的中序遍历](https://leetcode.cn/problems/binary-tree-inorder-traversal/) | 🟢 简单 |  |  |
-| ⬜ | 104 | [二叉树的最大深度](https://leetcode.cn/problems/maximum-depth-of-binary-tree/) | 🟢 简单 |  |  |
-| ⬜ | 226 | [翻转二叉树](https://leetcode.cn/problems/invert-binary-tree/) | 🟢 简单 |  |  |
-| ⬜ | 101 | [对称二叉树](https://leetcode.cn/problems/symmetric-tree/) | 🟢 简单 |  |  |
-| ⬜ | 543 | [二叉树的直径](https://leetcode.cn/problems/diameter-of-binary-tree/) | 🟢 简单 |  |  |
-| ⬜ | 102 | [二叉树的层序遍历](https://leetcode.cn/problems/binary-tree-level-order-traversal/) | 🟡 中等 |  |  |
-| ⬜ | 108 | [将有序数组转换为二叉搜索树](https://leetcode.cn/problems/convert-sorted-array-to-binary-search-tree/) | 🟢 简单 |  |  |
-| ⬜ | 98 | [验证二叉搜索树](https://leetcode.cn/problems/validate-binary-search-tree/) | 🟡 中等 |  |  |
-| ⬜ | 230 | [二叉搜索树中第 K 小的元素](https://leetcode.cn/problems/kth-smallest-element-in-a-bst/) | 🟡 中等 |  |  |
-| ⬜ | 199 | [二叉树的右视图](https://leetcode.cn/problems/binary-tree-right-side-view/) | 🟡 中等 |  |  |
-| ⬜ | 114 | [二叉树展开为链表](https://leetcode.cn/problems/flatten-binary-tree-to-linked-list/) | 🟡 中等 |  |  |
-| ⬜ | 105 | [从前序与中序遍历序列构造二叉树](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | 🟡 中等 |  |  |
-| ⬜ | 437 | [路径总和 III](https://leetcode.cn/problems/path-sum-iii/) | 🟡 中等 |  |  |
-| ⬜ | 236 | [二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/) | 🟡 中等 |  |  |
-| ⬜ | 124 | [二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) | 🔴 困难 |  |  |
+| ✅ | 94 | [二叉树的中序遍历](https://leetcode.cn/problems/binary-tree-inorder-traversal/) | 🟢 简单 | [py](<二叉树 Binary Tree/0094-二叉树的中序遍历.py>) | [🎬](<二叉树 Binary Tree/0094-二叉树的中序遍历.html>) |
+| ✅ | 104 | [二叉树的最大深度](https://leetcode.cn/problems/maximum-depth-of-binary-tree/) | 🟢 简单 | [py](<二叉树 Binary Tree/0104-二叉树的最大深度.py>) | [🎬](<二叉树 Binary Tree/0104-二叉树的最大深度.html>) |
+| ✅ | 226 | [翻转二叉树](https://leetcode.cn/problems/invert-binary-tree/) | 🟢 简单 | [py](<二叉树 Binary Tree/0226-翻转二叉树.py>) | [🎬](<二叉树 Binary Tree/0226-翻转二叉树.html>) |
+| ✅ | 101 | [对称二叉树](https://leetcode.cn/problems/symmetric-tree/) | 🟢 简单 | [py](<二叉树 Binary Tree/0101-对称二叉树.py>) | [🎬](<二叉树 Binary Tree/0101-对称二叉树.html>) |
+| ✅ | 543 | [二叉树的直径](https://leetcode.cn/problems/diameter-of-binary-tree/) | 🟢 简单 | [py](<二叉树 Binary Tree/0543-二叉树的直径.py>) | [🎬](<二叉树 Binary Tree/0543-二叉树的直径.html>) |
+| ✅ | 102 | [二叉树的层序遍历](https://leetcode.cn/problems/binary-tree-level-order-traversal/) | 🟡 中等 | [py](<二叉树 Binary Tree/0102-二叉树的层序遍历.py>) | [🎬](<二叉树 Binary Tree/0102-二叉树的层序遍历.html>) |
+| ✅ | 108 | [将有序数组转换为二叉搜索树](https://leetcode.cn/problems/convert-sorted-array-to-binary-search-tree/) | 🟢 简单 | [py](<二叉树 Binary Tree/0108-将有序数组转换为二叉搜索树.py>) | [🎬](<二叉树 Binary Tree/0108-将有序数组转换为二叉搜索树.html>) |
+| ✅ | 98 | [验证二叉搜索树](https://leetcode.cn/problems/validate-binary-search-tree/) | 🟡 中等 | [py](<二叉树 Binary Tree/0098-验证二叉搜索树.py>) | [🎬](<二叉树 Binary Tree/0098-验证二叉搜索树.html>) |
+| ✅ | 230 | [二叉搜索树中第 K 小的元素](https://leetcode.cn/problems/kth-smallest-element-in-a-bst/) | 🟡 中等 | [py](<二叉树 Binary Tree/0230-二叉搜索树中的第K小元素.py>) | [🎬](<二叉树 Binary Tree/0230-二叉搜索树中的第K小元素.html>) |
+| ✅ | 199 | [二叉树的右视图](https://leetcode.cn/problems/binary-tree-right-side-view/) | 🟡 中等 | [py](<二叉树 Binary Tree/0199-二叉树的右视图.py>) | [🎬](<二叉树 Binary Tree/0199-二叉树的右视图.html>) |
+| ✅ | 114 | [二叉树展开为链表](https://leetcode.cn/problems/flatten-binary-tree-to-linked-list/) | 🟡 中等 | [py](<二叉树 Binary Tree/0114-二叉树展开为链表.py>) | [🎬](<二叉树 Binary Tree/0114-二叉树展开为链表.html>) |
+| ✅ | 105 | [从前序与中序遍历序列构造二叉树](https://leetcode.cn/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) | 🟡 中等 | [py](<二叉树 Binary Tree/0105-从前序和中序遍历序列构造二叉树.py>) | [🎬](<二叉树 Binary Tree/0105-从前序和中序遍历序列构造二叉树.html>) |
+| ✅ | 437 | [路径总和 III](https://leetcode.cn/problems/path-sum-iii/) | 🟡 中等 | [py](<二叉树 Binary Tree/0437-路径总和III.py>) | [🎬](<二叉树 Binary Tree/0437-路径总和III.html>) |
+| ✅ | 236 | [二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/) | 🟡 中等 | [py](<二叉树 Binary Tree/0236-二叉树的最近公共祖先.py>) | [🎬](<二叉树 Binary Tree/0236-二叉树的最近公共祖先.html>) |
+| ✅ | 124 | [二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) | 🔴 困难 | [py](<二叉树 Binary Tree/0124-二叉树中的最大路径和.py>) | [🎬](<二叉树 Binary Tree/0124-二叉树中的最大路径和.html>) |
 
 ## 图论 Graph
 

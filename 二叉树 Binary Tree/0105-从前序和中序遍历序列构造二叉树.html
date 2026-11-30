@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>105. 从前序与中序遍历序列构造二叉树｜Hot 100 二叉树</title>
+<style>:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --surface-2:#F4F6F9; --ink:#1A2330; --muted:#586374;
+  --rule:#D3D9E1; --rule-2:#E3E7ED;
+  --accent:#0D7A78; --accent-soft:#D5EEEC; --on-accent:#FFFFFF; --on-tag:#FFFFFF;
+  --p-a:#6D45C4; --p-a-soft:#E8E0F8;
+  --p-b:#C9620A; --p-b-soft:#FBE5CC;
+  --p-c:#BE2F66; --p-c-soft:#F8DCE7;
+  --ok:#1F7D4B; --ok-soft:#D5EFE0;
+  --warn:#8F6000; --warn-soft:#FAEDC4;
+  --bad:#BC3932; --bad-soft:#F7DCDA;
+  --water:#3B88D4; --water-soft:#CBE0F5;
+  --bar:#3A4554; --bar-dim:#BEC5CF;
+  --code-bg:#F6F8FA; --code-on:#FFF1B8;
+  --t-kw:#A0269E; --t-bi:#0A66C2; --t-num:#B25400; --t-str:#2B7A2F; --t-cm:#6F7B8E; --t-fn:#1D5CB8; --t-self:#AD3A2D;
+  --shadow:0 1px 2px rgba(18,28,42,.06),0 12px 30px rgba(18,28,42,.07);
+  color-scheme: light;
+}
+body.track-tp{ --accent:#3546A6; --accent-soft:#DFE3F7; }
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141A; --surface:#171D25; --surface-2:#1D242E; --ink:#E2E7EE; --muted:#98A3B3;
+    --rule:#2E3845; --rule-2:#252D38;
+    --accent:#45B5AF; --accent-soft:#16332F; --on-accent:#0D1216; --on-tag:#10141A;
+    --p-a:#AE93F4; --p-a-soft:#2B2547;
+    --p-b:#F2A14B; --p-b-soft:#3A2915;
+    --p-c:#F282AB; --p-c-soft:#3D1E2A;
+    --ok:#5DCB8C; --ok-soft:#163324;
+    --warn:#E5BA4C; --warn-soft:#342B11;
+    --bad:#F27D74; --bad-soft:#3A1C1A;
+    --water:#5AA7EE; --water-soft:#1B3452;
+    --bar:#8E99A9; --bar-dim:#38414D;
+    --code-bg:#131920; --code-on:#3A3316;
+    --t-kw:#D78BE2; --t-bi:#71B4F3; --t-num:#F0AA62; --t-str:#8FCC80; --t-cm:#7D8899; --t-fn:#82AFF6; --t-self:#F08C80;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.28);
+    color-scheme: dark;
+  }
+  body.track-tp{ --accent:#94A1F3; --accent-soft:#222949; }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px; line-height:1.78;
+}
+code,pre,.mono,.formula,.tag,.vt,.map,.bars,.schip,.flow{
+  font-family:"JetBrains Mono","SF Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* ---------- hero ---------- */
+header.hero{padding-top:44px;padding-bottom:28px}
+.crumb{color:var(--muted);font-size:.9rem;margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,2.75rem);line-height:1.2;margin:.25em 0 .4em;font-weight:700;letter-spacing:-.01em}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.badge{font-size:.82rem;line-height:1.5;padding:2px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--rule);color:var(--muted)}
+.badge.easy{color:var(--ok);border-color:var(--ok)}
+.badge.mid{color:var(--warn);border-color:var(--warn)}
+.badge.hard{color:var(--bad);border-color:var(--bad)}
+.lead{font-size:1.06rem;max-width:44em;margin:0 0 16px}
+.examples{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.92rem;margin:0 0 22px;max-width:46em}
+.examples dt{color:var(--muted)}
+.examples dd{margin:0;font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.88rem;overflow-wrap:anywhere}
+.motto{border-left:4px solid var(--accent);background:var(--surface);padding:14px 20px;border-radius:0 10px 10px 0;max-width:46em;margin:0}
+.motto span{display:block;font-size:.84rem;color:var(--muted);margin-bottom:2px}
+.motto p{margin:0;font-size:1.08rem;font-weight:600;line-height:1.7}
+
+nav.toc{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule-2)}
+nav.toc .wrap{display:flex;gap:2px 18px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+nav.toc a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav.toc a:hover{color:var(--accent)}
+
+/* ---------- sections ---------- */
+main{padding-bottom:70px}
+section.sec{padding:40px 0 6px;scroll-margin-top:52px}
+h2{font-size:1.4rem;line-height:1.35;margin:0 0 16px;font-weight:700}
+h3{font-size:1.04rem;line-height:1.5;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:44em}
+ul.plain{margin:0 0 12px;padding-left:1.2em;max-width:44em}
+ul.plain li{margin:4px 0}
+:not(pre)>code{font-size:.88em;background:var(--surface-2);border:1px solid var(--rule-2);padding:0 5px;border-radius:5px;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+
+pre.py{background:var(--code-bg);border:1px solid var(--rule-2);border-radius:8px;padding:10px 14px;overflow-x:auto;font-size:.86rem;line-height:1.62;margin:8px 0 14px;max-width:100%}
+
+.kv{display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr);border-top:1px solid var(--rule)}
+.kv>div{padding:16px 0;border-bottom:1px solid var(--rule);min-width:0}
+.kv .k{font-weight:700;padding-right:20px}
+.kv .k small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;line-height:1.5;margin-top:2px}
+.kv .v p:last-child,.kv .v pre:last-child{margin-bottom:0}
+@media (max-width:680px){
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .kv .k{border-bottom:none;padding-bottom:0}
+}
+
+.analogy{background:var(--accent-soft);border-radius:10px;padding:14px 18px;max-width:46em;margin:6px 0 16px}
+.analogy p:last-child{margin-bottom:0}
+
+table.tbl{border-collapse:collapse;margin:6px 0 16px;font-size:.93rem;min-width:min(100%,520px)}
+table.tbl th,table.tbl td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.tbl th{color:var(--muted);font-weight:600}
+table.tbl td code{white-space:nowrap}
+.tblwrap{overflow-x:auto}
+
+.pit{border-top:1px solid var(--rule);padding:18px 0 6px}
+.pit:last-of-type{border-bottom:1px solid var(--rule)}
+.pit h3{margin:0 0 6px}
+.diff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 12px}
+.diff>div>b{display:block;font-size:.84rem;font-weight:600;margin-bottom:2px}
+.diff .bad>b{color:var(--bad)}
+.diff .good>b{color:var(--ok)}
+.diff .bad pre{border-color:var(--bad);border-style:dashed}
+.diff .good pre{border-color:var(--ok)}
+.diff pre{margin:0}
+@media (max-width:720px){.diff{grid-template-columns:minmax(0,1fr)}}
+
+details.think{background:var(--surface);border:1px solid var(--rule);border-radius:10px;margin:0 0 12px;max-width:50em}
+details.think summary{cursor:pointer;padding:14px 100px 14px 18px;font-weight:600;list-style:none;display:block;position:relative;line-height:1.7}
+details.think summary::-webkit-details-marker{display:none}
+details.think summary::after{content:"展开答案";position:absolute;right:18px;top:16px;font-size:.82rem;font-weight:400;color:var(--accent)}
+details.think[open] summary::after{content:"收起"}
+details.think .ans{padding:12px 18px 6px;border-top:1px dashed var(--rule)}
+p.tryfirst{color:var(--muted);font-size:.92rem}
+
+.links{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;max-width:48em;margin:0}
+.links dt{font-weight:700;white-space:nowrap}
+.links dd{margin:0}
+@media (max-width:560px){.links{grid-template-columns:minmax(0,1fr)}.links dd{margin-bottom:8px}}
+
+/* ---------- demo shell ---------- */
+.demo{background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:inherit;font-size:.92rem;padding:6px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.inbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:10px}
+.inbar label{display:flex;flex-direction:column;font-size:.84rem;color:var(--muted);gap:3px}
+.inbar input{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.93rem;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface-2);color:var(--ink);min-width:230px;max-width:100%}
+.inbar input.short{min-width:90px;width:90px}
+.inbar input.wide{min-width:min(400px,100%)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.btn{font:inherit;font-size:.9rem;line-height:1.4;padding:6px 13px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn.sm{padding:3px 10px;font-size:.82rem}
+.err{color:var(--bad);font-size:.9rem;margin:0 0 10px}
+.err[hidden]{display:none}
+
+.viz{border:1px solid var(--rule-2);border-radius:10px;background:var(--surface-2);padding:16px;min-height:150px;overflow-x:auto}
+.vblk{margin-bottom:16px}
+.vblk:last-child{margin-bottom:0}
+.vcap{font-size:.84rem;color:var(--muted);margin-bottom:6px}
+.formula{display:inline-block;font-size:.92rem;background:var(--surface);border:1px solid var(--rule-2);border-radius:8px;padding:6px 12px;line-height:1.6}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.desc{margin:12px 0;padding:12px 16px;border-left:4px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0;min-height:3.5em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.ctrl input[type=range]{flex:1 1 140px;min-width:120px;accent-color:var(--accent)}
+.ctrl .cnt{font-size:.85rem;color:var(--muted);min-width:6.5em;text-align:right;white-space:nowrap}
+.ctrl label{font-size:.85rem;color:var(--muted);display:flex;gap:4px;align-items:center}
+.ctrl select{font:inherit;font-size:.85rem;padding:3px 6px;border-radius:6px;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(230px,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--rule-2);border-radius:10px;overflow:hidden;background:var(--code-bg)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-bottom:1px solid var(--rule-2);font-size:.84rem;color:var(--muted);background:var(--surface)}
+.code{padding:8px 0;overflow-x:auto;font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.82rem;line-height:1.68}
+.ln{display:flex;white-space:pre;width:max-content;min-width:100%;padding-right:16px;border-left:3px solid transparent}
+.ln .no{flex:none;width:2.4em;text-align:right;padding-right:12px;color:var(--muted);opacity:.65;user-select:none}
+.ln.on{background:var(--code-on);border-left-color:var(--accent)}
+.ln.on .no{opacity:1;color:var(--ink)}
+.vt{width:100%;border-collapse:collapse;font-size:.83rem}
+.vt tr{border-bottom:1px solid var(--rule-2)}
+.vt tr:last-child{border-bottom:none}
+.vt th{text-align:left;font-weight:500;color:var(--muted);padding:6px 10px 6px 12px;width:1%;white-space:nowrap;vertical-align:top}
+.vt td{padding:6px 12px 6px 4px;overflow-wrap:anywhere}
+.vt tr.chg td{background:var(--warn-soft)}
+.vempty{padding:10px 12px;margin:0;font-size:.85rem;color:var(--muted)}
+.hint{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+
+/* ---------- array cells ---------- */
+.arr{display:flex;flex-wrap:wrap;gap:8px 6px}
+.arr .empty{color:var(--muted);font-size:.9rem}
+.cell{display:flex;flex-direction:column;align-items:center;min-width:48px}
+.cell .box{min-width:48px;height:48px;padding:0 9px;display:flex;align-items:center;justify-content:center;border:2px solid var(--rule);border-radius:9px;background:var(--surface);font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:1rem;font-weight:600;white-space:nowrap;transition:background-color .18s,border-color .18s,opacity .18s}
+.cell .idx{font-size:.72rem;color:var(--muted);margin-top:3px;font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;line-height:1.2}
+.cell .tags{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:20px;margin-top:3px}
+.arr-sm .cell{min-width:36px}
+.arr-sm .cell .box{min-width:36px;height:36px;font-size:.86rem;border-width:1.5px;border-radius:7px;padding:0 6px}
+.tag{display:inline-block;font-size:.72rem;line-height:1;padding:3px 6px;border-radius:5px;color:var(--on-tag);font-weight:700;white-space:nowrap}
+.tag.p-a{background:var(--p-a)}
+.tag.p-b{background:var(--p-b)}
+.tag.p-c{background:var(--p-c)}
+.tag.p-n{background:var(--surface);color:var(--muted);border:1px solid var(--rule);font-weight:500}
+.c-z1 .box{background:var(--ok-soft)}
+.c-z2 .box{border-style:dashed;background:transparent;color:var(--muted)}
+.c-in .box{border-color:var(--accent)}
+.c-pa .box{border-color:var(--p-a);background:var(--p-a-soft)}
+.c-pb .box{border-color:var(--p-b);background:var(--p-b-soft)}
+.c-pc .box{border-color:var(--p-c);background:var(--p-c-soft)}
+.c-cur .box{border-color:var(--accent);background:var(--accent-soft)}
+.c-mark .box{border-color:var(--warn);background:var(--warn-soft)}
+.c-bad .box{border-color:var(--bad);background:var(--bad-soft)}
+.c-hit .box{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.c-dim{opacity:.34}
+
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:2px solid var(--rule);background:var(--surface)}
+.sw.cur{border-color:var(--accent);background:var(--accent-soft)}
+.sw.in{border-color:var(--accent)}
+.sw.hit{border-color:var(--ok);background:var(--ok-soft)}
+.sw.z1{background:var(--ok-soft)}
+.sw.z2{border-style:dashed;background:transparent}
+.sw.mark{border-color:var(--warn);background:var(--warn-soft)}
+.sw.bad{border-color:var(--bad);background:var(--bad-soft)}
+.sw.dim{opacity:.4}
+.sw.pa{border-color:var(--p-a);background:var(--p-a-soft)}
+.sw.pb{border-color:var(--p-b);background:var(--p-b-soft)}
+.sw.pc{border-color:var(--p-c);background:var(--p-c-soft)}
+.sw.bdim{border-color:var(--bar-dim);background:var(--bar-dim)}
+.sw.bar{border-color:var(--bar);background:var(--bar)}
+.sw.water{border-color:var(--water);background:var(--water-soft)}
+.sw.best{border:2px dashed var(--ok);background:transparent}
+.sw.line-a{border:none;border-top:2px dashed var(--p-a);border-radius:0;height:0;width:18px;vertical-align:3px}
+.sw.line-b{border:none;border-top:2px dashed var(--p-b);border-radius:0;height:0;width:18px;vertical-align:3px}
+
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--rule-2);border-radius:8px;padding:5px 12px;font-size:.88rem}
+.stat b{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:1rem;margin:0 4px}
+
+/* ---------- hash map ---------- */
+.map{display:inline-grid;grid-template-columns:auto auto auto;gap:5px 6px;align-items:center;font-size:.9rem}
+.mrow{display:contents}
+.mrow>span{padding:3px 11px;border-radius:7px;background:var(--surface);border:1.5px solid var(--rule);text-align:center}
+.mrow>span.marrow{border:none;background:none;padding:0;color:var(--muted)}
+.mrow.m-new>span:not(.marrow){border-color:var(--accent);background:var(--accent-soft)}
+.mrow.m-hit>span:not(.marrow){border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+.map-empty{color:var(--muted);font-size:.9rem}
+.ghost{font-size:.88rem;color:var(--bad);margin-top:8px}
+
+/* ---------- buckets / chips ---------- */
+.buckets{display:flex;flex-wrap:wrap;gap:10px}
+.bucket{border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);padding:8px 10px;min-width:118px}
+.bucket .bk{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.bucket.m-new{border-color:var(--ok);background:var(--ok-soft)}
+.bucket.m-hit{border-color:var(--accent);background:var(--accent-soft)}
+.schip{display:inline-block;font-size:.88rem;padding:2px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--rule);margin:2px}
+.schip.new{border-color:var(--ok);border-width:2px;font-weight:700}
+.schip.key{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.88rem}
+.flow .op{color:var(--muted);font-size:.8rem}
+
+.trains{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start}
+.train{padding:6px;border-radius:12px;border:2px dashed transparent}
+.train.on{border-color:var(--accent);background:var(--surface)}
+.train .tl{font-size:.74rem;color:var(--muted);text-align:center;margin-top:2px}
+
+/* ---------- bars ---------- */
+.bars{min-width:280px}
+.bw{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:end}
+.blab{font-size:.74rem;color:var(--muted);text-align:right;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.9}
+.barea{position:relative;display:grid;border-bottom:2px solid var(--bar);margin-top:16px}
+.bcol{position:relative;z-index:2;display:flex;flex-direction:column-reverse;align-items:stretch;padding:0 1px;height:100%}
+.bars.thin .bcol{align-items:center}
+.bbar{background:var(--bar);border-radius:3px 3px 0 0;transition:height .2s,background-color .2s}
+.bars.thin .bbar{width:30%;min-width:6px}
+.bwat{background:var(--water-soft);border:1.5px solid var(--water);border-bottom:none;border-radius:2px 2px 0 0}
+.bcol.b-pa .bbar{background:var(--p-a)}
+.bcol.b-pb .bbar{background:var(--p-b)}
+.bcol.b-cur .bbar{background:var(--accent)}
+.bcol.b-dim .bbar{background:var(--bar-dim)}
+.bov{position:absolute;bottom:0;z-index:1}
+.bov.ov-water{background:var(--water-soft);border-top:2px solid var(--water)}
+.bov.ov-best{z-index:3;border:2px dashed var(--ok);border-bottom:none;background:transparent}
+.blv{position:absolute;z-index:3;height:0;border-top:2px dashed currentColor}
+.blv.p-a{color:var(--p-a)}
+.blv.p-b{color:var(--p-b)}
+.blv span{position:absolute;bottom:3px;left:2px;font-size:.68rem;line-height:1.2;white-space:nowrap;background:var(--surface-2);padding:0 3px;border-radius:3px;font-weight:700}
+.blv.right span{left:auto;right:2px}
+.bcells{display:grid}
+.bcells>div{text-align:center;font-size:.76rem;padding:2px 0;border-bottom:1px solid var(--rule-2);overflow:hidden;white-space:nowrap}
+.bcells>div.on{background:var(--accent-soft);font-weight:700}
+.bcells>div.hot{background:var(--water-soft);font-weight:700}
+.bcells>div.dim{opacity:.38}
+.bcells.btags>div{border-bottom:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:24px;padding-top:4px}
+.bcells.btags .tag{padding:3px 4px}
+
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .demo{padding:12px}
+  .viz{padding:12px}
+  .cell,.cell .box{min-width:40px}
+  .cell .box{height:42px;font-size:.92rem}
+  .bw{grid-template-columns:70px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body class="track-bt">
+<header class="hero wrap">
+  <p class="crumb">Hot 100 二叉树专题，第 12 题（共 15 题）</p>
+  <h1>105. 从前序与中序遍历序列构造二叉树</h1>
+  <div class="badges"><span class="badge mid">中等</span><span class="badge">二叉树</span><span class="badge">分治</span><span class="badge">哈希表</span></div>
+  <p class="lead">给定一棵树的前序遍历 <code>preorder</code> 和中序遍历 <code>inorder</code>（节点值互不相同），还原出这棵树并返回根节点。</p>
+  <dl class="examples">
+    <dt>示例 1</dt><dd>preorder = [3,9,20,15,7], inorder = [9,3,15,20,7] → [3,9,20,null,null,15,7]</dd>
+    <dt>示例 2</dt><dd>preorder = [-1], inorder = [-1] → [-1]</dd>
+  </dl>
+  <div class="motto"><span>一句话记住</span><p>前序的第一个是根；在中序里找到根，左边是左子树、右边是右子树。按前序顺序依次取根，先建左、再建右。</p></div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#basic">基础知识</a><a href="#idea">核心思路</a><a href="#demo-sec">逐步演示</a><a href="#why">正确性与复杂度</a><a href="#pit">易错点</a><a href="#think">思考题</a><a href="#link">知识联系</a>
+</div></nav>
+
+<main class="wrap">
+<section class="sec" id="basic">
+  <h2>先补基础知识</h2>
+  <div class="kv">
+    <div class="k">两种遍历各告诉我们什么</div>
+    <div class="v">
+      <p><b>前序</b>（根左右）：第一个元素一定是根，后面先是整棵左子树，再是整棵右子树。<b>中序</b>（左根右）：根左边的元素全是左子树，右边的全是右子树。前序给出“谁是根”，中序给出“左右怎么分”。</p>
+    </div>
+    <div class="k">值 → 中序下标的字典</div>
+    <div class="v">
+      <p><code>index = {val: i for i, val in enumerate(inorder)}</code>，查根在中序里的位置是 O(1)，不用每次 <code>inorder.index(...)</code> 扫一遍。前提是节点值互不相同。</p>
+    </div>
+    <div class="k">nonlocal pre_idx</div>
+    <div class="v">
+      <p>pre_idx 是外层的整数，build 里要 <code>+= 1</code>（重新赋值），必须声明 nonlocal。所有递归共用这一个指针，依次往后取。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="idea">
+  <h2>核心思路：按前序取根，按中序分左右</h2>
+  <p>build(in_lo, in_hi) 构建中序区间 [in_lo, in_hi] 对应的子树：</p>
+  <ul class="plain">
+    <li>根是前序里下一个没用过的元素 <code>preorder[pre_idx]</code>，用掉以后 pre_idx 加 1。</li>
+    <li>在中序里找到根的位置 k：[in_lo, k−1] 是左子树，[k+1, in_hi] 是右子树。</li>
+    <li><b>先</b>递归建左子树，<b>再</b>建右子树。因为前序里根后面紧跟的是整棵左子树，左子树把自己的元素用完后，pre_idx 正好指向右子树的根。</li>
+  </ul>
+  <div class="analogy"><p>像拼一张家谱：一份名单按“先写长辈、再写左边一支、再写右边一支”排好（前序），另一份按“左边一支、长辈、右边一支”排好（中序）。第一份告诉你下一个长辈是谁，第二份告诉你他的哪些后代在左边、哪些在右边。</p></div>
+</section>
+
+<section class="sec" id="demo-sec">
+  <h2>逐步演示</h2>
+  <p class="muted">上方是前序（pre_idx 指向下一个要用的根）和中序（实线框是当前区间，黄色是根的位置 k）。下方是正在构建的树。</p>
+  <div id="demo"></div>
+</section>
+
+<section class="sec" id="why">
+  <h2>为什么正确，复杂度是多少</h2>
+  <p>归纳：进入 build(in_lo, in_hi) 时，preorder[pre_idx] 正好是这棵子树的根（前序中子树的元素连续出现，根在最前面）。左子树大小是 k − in_lo，递归建完左子树恰好消耗这么多个前序元素，pre_idx 随后指向右子树的根。每个元素建一个节点，字典查询 O(1)，总共 O(n)；字典 O(n)，递归 O(h)。</p>
+</section>
+
+<section class="sec" id="pit">
+  <h2>易错点</h2>
+  <div class="pit">
+    <h3>先建右子树</h3>
+    <p>pre_idx 是按前序依次往后取的，前序里根后面先是左子树。先递归右子树，会把左子树的根当成右子树的根，整个树都错了。你的注释写了“必须先建左子树”。</p>
+  </div>
+  <div class="pit">
+    <h3>空区间也消耗了前序元素</h3>
+    <p>必须先判断 <code>in_lo &gt; in_hi</code> 再取 <code>preorder[pre_idx]</code>。空子树不对应任何前序元素。</p>
+  </div>
+  <div class="pit">
+    <h3>每次用 inorder.index() 找根</h3>
+    <p>结果正确，但每次都要扫描，最坏 O(n²)。用字典预先存好下标。</p>
+  </div>
+</section>
+
+<section class="sec" id="think">
+  <h2>思考题</h2>
+  <p class="tryfirst">先自己想一想，或者用上面的演示验证，再展开答案。</p>
+  <details class="think"><summary>只有前序和后序，能唯一确定一棵树吗？</summary>
+    <div class="ans"><p>一般不能。比如前序 [1,2]、后序 [2,1]，2 可以是 1 的左孩子，也可以是右孩子。必须有中序才能区分左右。（如果保证是满二叉树，前序 + 后序就能唯一确定，见 889 题。）</p></div>
+  </details>
+  <details class="think"><summary>换成中序 + 后序（106 题）怎么做？</summary>
+    <div class="ans"><p>后序最后一个是根。指针从后往前取，并且要<b>先建右子树、再建左子树</b>（后序倒着看是“根右左”）。</p></div>
+  </details>
+</section>
+
+<section class="sec" id="link">
+  <h2>知识联系</h2>
+  <dl class="links">
+    <dt>94. 二叉树的中序遍历</dt><dd>中序把左右子树分开。</dd>
+    <dt>108. 将有序数组转换为二叉搜索树</dt><dd>同样按区间递归建树。</dd>
+    <dt>106. 从中序与后序遍历序列构造二叉树</dt><dd>对称的版本。</dd>
+  </dl>
+</section>
+</main>
+
+<script>(function () {
+  'use strict';
+
+  const KW = new Set(['class', 'def', 'return', 'for', 'in', 'if', 'elif', 'else', 'while', 'and', 'or', 'not',
+    'break', 'continue', 'from', 'import', 'None', 'True', 'False', 'is', 'pass', 'lambda']);
+  const BI = new Set(['len', 'range', 'min', 'max', 'set', 'list', 'sorted', 'enumerate', 'int', 'str', 'tuple',
+    'dict', 'print', 'ord', 'sum', 'abs', 'defaultdict']);
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Tiny Python highlighter (one line at a time)
+  function hlPy(line) {
+    const re = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\d+)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
+    let out = '', m, afterDef = false;
+    while ((m = re.exec(line)) !== null) {
+      if (m[1] !== undefined) out += '<span style="color:var(--t-cm)">' + esc(m[1]) + '</span>';
+      else if (m[2] !== undefined) out += '<span style="color:var(--t-str)">' + esc(m[2]) + '</span>';
+      else if (m[3] !== undefined) out += '<span style="color:var(--t-num)">' + m[3] + '</span>';
+      else if (m[4] !== undefined) {
+        const w = m[4];
+        if (afterDef) { out += '<span style="color:var(--t-fn);font-weight:600">' + w + '</span>'; afterDef = false; }
+        else if (KW.has(w)) { out += '<span style="color:var(--t-kw)">' + w + '</span>'; if (w === 'def' || w === 'class') afterDef = true; }
+        else if (BI.has(w)) out += '<span style="color:var(--t-bi)">' + w + '</span>';
+        else if (w === 'self') out += '<span style="color:var(--t-self)">' + w + '</span>';
+        else out += w;
+      } else out += esc(m[5]);
+    }
+    return out;
+  }
+
+  // A code line may end with "@@name" so that steps can point at it by name
+  function parseCode(src) {
+    const raw = src.replace(/^\s*\n/, '').replace(/\s+$/, '').split('\n');
+    const lines = [], marks = {};
+    raw.forEach((l, i) => {
+      const m = l.match(/\s*@@(\w+)\s*$/);
+      if (m) { marks[m[1]] = i + 1; l = l.slice(0, m.index); }
+      lines.push(l.replace(/\s+$/, ''));
+    });
+    return { lines, marks };
+  }
+
+  function clone(v) {
+    if (v instanceof Map) return new Map([...v].map(([k, x]) => [k, clone(x)]));
+    if (v instanceof Set) return new Set(v);
+    if (Array.isArray(v)) return v.map(clone);
+    if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) o[k] = clone(v[k]); return o; }
+    return v;
+  }
+
+  // Python-like display of values
+  function fmt(v) {
+    if (v === null || v === undefined) return 'None';
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (typeof v === 'number') return String(v);
+    if (typeof v === 'string') return '"' + v + '"';
+    if (v instanceof Map) return '{' + [...v].map(([k, x]) => fmt(k) + ': ' + fmt(x)).join(', ') + '}';
+    if (v instanceof Set) return v.size ? '{' + [...v].map(fmt).join(', ') + '}' : 'set()';
+    if (Array.isArray(v)) return '[' + v.map(fmt).join(', ') + ']';
+    if (v && v.raw !== undefined) return v.raw;
+    return String(v);
+  }
+
+  function parseIntList(s, o) {
+    o = o || {};
+    const t = String(s).replace(/[\[\]]/g, ' ').trim();
+    if (!t) {
+      if (o.allowEmpty) return [];
+      throw new Error('请至少输入一个整数，用逗号隔开，例如 ' + (o.example || '1,2,3'));
+    }
+    const parts = t.split(/[,，\s]+/).filter(Boolean);
+    const arr = parts.map(p => {
+      if (!/^-?\d+$/.test(p)) throw new Error('“' + p + '” 不是整数，请用逗号隔开整数，例如 ' + (o.example || '1,2,3'));
+      return parseInt(p, 10);
+    });
+    if (o.minLen && arr.length < o.minLen) throw new Error('这道题至少需要 ' + o.minLen + ' 个数');
+    if (o.maxLen && arr.length > o.maxLen) throw new Error('为了看清每一步，最多输入 ' + o.maxLen + ' 个数');
+    if (o.min !== undefined && arr.some(x => x < o.min)) throw new Error('数值不能小于 ' + o.min);
+    if (o.max !== undefined && arr.some(x => x > o.max)) throw new Error('为了看清每一步，数值不要超过 ' + o.max);
+    return arr;
+  }
+
+  function addPtr(ptrs, i, label, c) {
+    if (i === null || i === undefined || i < 0) return;
+    (ptrs[i] = ptrs[i] || []).push({ label, c });
+  }
+
+  function tagsHTML(list) {
+    return (list || []).map(p => '<span class="tag ' + p.c + '">' + esc(p.label) + '</span>').join('');
+  }
+
+  function arrayView(vals, o) {
+    o = o || {};
+    const cls = o.cls || {}, ptrs = o.ptrs || {}, f = o.fmt || (v => v);
+    if (!vals.length) return '<div class="arr"><span class="empty">（空数组）</span></div>';
+    return '<div class="arr' + (o.small ? ' arr-sm' : '') + '">' + vals.map((v, i) =>
+      '<div class="cell ' + (cls[i] || '') + '"><div class="box">' + esc(f(v)) + '</div>' +
+      (o.noIdx ? '' : '<div class="idx">' + i + '</div>') +
+      (o.noTags ? '' : '<div class="tags">' + tagsHTML(ptrs[i]) + '</div>') + '</div>'
+    ).join('') + '</div>';
+  }
+
+  function mapView(entries, o) {
+    o = o || {};
+    if (!entries.length) return '<div class="map-empty">{ }（空）</div>';
+    return '<div class="map">' + entries.map(([k, v]) =>
+      '<div class="mrow ' + (o.hl === k ? o.hlc : '') + '"><span class="mk">' + esc(k) + '</span><span class="marrow">:</span><span class="mv">' + esc(v) + '</span></div>'
+    ).join('') + '</div>';
+  }
+
+  function barsView(o) {
+    const hs = o.heights, n = hs.length, H = o.H || 190;
+    if (!n) return '<div class="muted">（空数组）</div>';
+    const water = o.water || [];
+    const top = Math.max(1, o.ymax || 0, ...hs.map((h, i) => h + (water[i] || 0)));
+    const px = v => (Math.max(0, v) / top * H).toFixed(1);
+    const pc = v => (v * 100).toFixed(3) + '%';
+    const gc = 'grid-template-columns:repeat(' + n + ',minmax(0,1fr))';
+    const ov = (o.overlays || []).map(r =>
+      '<div class="bov ' + r.c + '" style="left:' + pc((r.l + 0.5) / n) + ';width:' + pc((r.r - r.l) / n) + ';height:' + px(r.h) + 'px"></div>').join('');
+    const lv = (o.levels || []).map(r =>
+      '<div class="blv ' + r.c + '" style="left:' + pc(r.from / n) + ';width:' + pc((r.to - r.from + 1) / n) + ';bottom:' + px(r.h) + 'px">' +
+      (r.label ? '<span>' + esc(r.label) + '</span>' : '') + '</div>').join('');
+    const cols = hs.map((h, i) => {
+      const w = water[i] || 0;
+      return '<div class="bcol ' + ((o.cls && o.cls[i]) || '') + '"><div class="bbar" style="height:' + px(h) + 'px"></div>' +
+        (w > 0 ? '<div class="bwat" style="height:' + px(w) + 'px"></div>' : '') + '</div>';
+    }).join('');
+    let html = '<div class="bars' + (o.thin ? ' thin' : '') + '"><div class="bw"><div class="blab"></div><div class="barea" style="height:' + H + 'px;' + gc + '">' + ov + cols + lv + '</div></div>';
+    (o.rows || []).forEach(row => {
+      html += '<div class="bw"><div class="blab" title="' + esc(row.label) + '">' + esc(row.label) + '</div><div class="bcells" style="' + gc + '">' +
+        row.vals.map((v, i) => '<div class="' + ((row.cls && row.cls[i]) || '') + '">' + (v === null || v === undefined ? '·' : esc(v)) + '</div>').join('') + '</div></div>';
+    });
+    if (o.ptrs) {
+      html += '<div class="bw"><div class="blab"></div><div class="bcells btags" style="' + gc + '">' +
+        hs.map((_, i) => '<div>' + tagsHTML(o.ptrs[i]) + '</div>').join('') + '</div></div>';
+    }
+    return html + '</div>';
+  }
+
+  function legend(items) {
+    return '<div class="legend">' + items.map(([c, t]) => '<span><i class="sw ' + c + '"></i>' + t + '</span>').join('') + '</div>';
+  }
+
+  function highlightStatic() {
+    document.querySelectorAll('pre.py').forEach(pre => {
+      const text = pre.textContent.replace(/^\n/, '').replace(/\s+$/, '');
+      pre.innerHTML = text.split('\n').map(hlPy).join('\n');
+    });
+  }
+
+  function inView(el) {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+  }
+
+  function init(cfg) {
+    const root = document.getElementById('demo');
+    const modes = cfg.modes.map(m => Object.assign({}, m, parseCode(m.code)));
+    let mi = cfg.defaultMode || 0, steps = [], idx = 0, timer = null, input = null;
+
+    const tabs = modes.length > 1
+      ? '<div class="tabs" role="tablist" aria-label="选择解法">' + modes.map((m, k) =>
+        '<button class="tab" role="tab" data-k="' + k + '">' + esc(m.label) + '</button>').join('') + '</div>'
+      : '';
+    const ins = cfg.inputs.map(f =>
+      '<label>' + esc(f.label) + '<input id="in-' + f.id + '" type="text" value="' + esc(f.value) + '" spellcheck="false" autocomplete="off"' +
+      (f.short ? ' class="short"' : (f.wide ? ' class="wide"' : '')) + '></label>').join('');
+    const pres = (cfg.presets || []).map((p, k) => '<button class="btn sm" data-p="' + k + '">' + esc(p.label) + '</button>').join('');
+
+    root.innerHTML = '<div class="demo">' + tabs +
+      '<div class="inbar">' + ins + '<button class="btn primary" id="b-load">载入这组数据</button></div>' +
+      (pres ? '<div class="presets">换成题目示例：' + pres + '</div>' : '') +
+      '<div class="err" id="err" hidden></div>' +
+      '<div class="viz" id="viz"></div>' +
+      '<div class="desc" id="desc" aria-live="polite"></div>' +
+      '<div class="ctrl">' +
+      '<button class="btn" id="b-first">回到开头</button>' +
+      '<button class="btn" id="b-prev">上一步</button>' +
+      '<button class="btn primary" id="b-play">自动播放</button>' +
+      '<button class="btn" id="b-next">下一步</button>' +
+      '<button class="btn" id="b-last">跳到结尾</button>' +
+      '<input type="range" id="scrub" min="0" max="0" value="0" aria-label="拖动到任意一步">' +
+      '<span class="cnt" id="cnt"></span>' +
+      '<label>速度<select id="spd"><option value="1600">慢</option><option value="900" selected>中</option><option value="420">快</option></select></label>' +
+      '</div>' +
+      '<div class="dgrid">' +
+      '<div class="panel"><div class="panel-h"><span id="code-title">代码</span><button class="btn sm" id="b-copy">复制代码</button></div><div class="code" id="code"></div></div>' +
+      '<div class="panel"><div class="panel-h"><span>变量（黄色表示这一步刚改变）</span></div><div id="vars"></div></div>' +
+      '</div>' +
+      '<p class="hint">键盘：← → 单步，空格 自动播放或暂停。改完输入框后按回车也能载入。</p>' +
+      '</div>';
+
+    const $ = id => root.querySelector('#' + id);
+    const viz = $('viz'), desc = $('desc'), codeEl = $('code'), varsEl = $('vars'), err = $('err');
+    const bFirst = $('b-first'), bPrev = $('b-prev'), bPlay = $('b-play'), bNext = $('b-next'), bLast = $('b-last');
+    const scrub = $('scrub'), cnt = $('cnt'), spd = $('spd'), bCopy = $('b-copy'), codeTitle = $('code-title');
+
+    function renderCode() {
+      const m = modes[mi];
+      codeEl.innerHTML = m.lines.map((l, i) =>
+        '<div class="ln" data-n="' + (i + 1) + '"><span class="no">' + (i + 1) + '</span><span class="src">' + (hlPy(l) || ' ') + '</span></div>').join('');
+      codeTitle.textContent = modes.length > 1 ? '代码：' + m.label : '代码';
+      root.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(+t.dataset.k === mi)));
+    }
+
+    function show() {
+      const st = steps[idx], m = modes[mi];
+      try { cfg.render(st, viz, { input, mode: m.id, idx, steps }); }
+      catch (e) { viz.textContent = '这一步的图没有画出来：' + e.message; console.error(e); (window.__renderErrors = window.__renderErrors || []).push(e.message); }
+      desc.innerHTML = st.desc || '';
+      const names = st.line == null ? [] : (Array.isArray(st.line) ? st.line : [st.line]);
+      const on = new Set(names.map(nm => {
+        if (!(nm in m.marks)) (window.__badMarks = window.__badMarks || []).push(m.id + ':' + nm);
+        return m.marks[nm];
+      }));
+      codeEl.querySelectorAll('.ln').forEach(el => el.classList.toggle('on', on.has(+el.dataset.n)));
+      const v = st.vars || {}, prev = idx > 0 ? (steps[idx - 1].vars || {}) : null;
+      const keys = Object.keys(v);
+      varsEl.innerHTML = keys.length
+        ? '<table class="vt">' + keys.map(k => {
+          const s = fmt(v[k]);
+          const ch = prev && (!(k in prev) || fmt(prev[k]) !== s);
+          return '<tr class="' + (ch ? 'chg' : '') + '"><th>' + esc(k) + '</th><td>' + esc(s) + '</td></tr>';
+        }).join('') + '</table>'
+        : '<p class="vempty">还没有创建变量</p>';
+      cnt.textContent = '第 ' + (idx + 1) + ' / ' + steps.length + ' 步';
+      scrub.max = steps.length - 1;
+      scrub.value = idx;
+      bFirst.disabled = bPrev.disabled = idx === 0;
+      bNext.disabled = bLast.disabled = idx === steps.length - 1;
+    }
+
+    function go(k) { k = Math.max(0, Math.min(steps.length - 1, k)); if (k !== idx) { idx = k; show(); } }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } bPlay.textContent = '自动播放'; }
+    function play() {
+      if (idx >= steps.length - 1) { idx = 0; show(); }
+      timer = setInterval(() => { if (idx < steps.length - 1) { idx++; show(); } else stop(); }, +spd.value);
+      bPlay.textContent = '暂停';
+    }
+    function toggle() { if (timer) stop(); else play(); }
+
+    function build() {
+      stop();
+      steps = modes[mi].generate(clone(input));
+      idx = 0;
+      show();
+    }
+    function load() {
+      const vals = {};
+      cfg.inputs.forEach(f => { vals[f.id] = $('in-' + f.id).value; });
+      try { input = cfg.parse(vals); }
+      catch (e) { err.textContent = e.message; err.hidden = false; return; }
+      err.hidden = true;
+      build();
+    }
+
+    bFirst.onclick = () => { stop(); go(0); };
+    bPrev.onclick = () => { stop(); go(idx - 1); };
+    bNext.onclick = () => { stop(); go(idx + 1); };
+    bLast.onclick = () => { stop(); go(steps.length - 1); };
+    bPlay.onclick = toggle;
+    scrub.oninput = () => { stop(); go(+scrub.value); };
+    spd.onchange = () => { if (timer) { stop(); play(); } };
+    $('b-load').onclick = load;
+    cfg.inputs.forEach(f => { $('in-' + f.id).addEventListener('keydown', e => { if (e.key === 'Enter') load(); }); });
+    root.querySelectorAll('[data-p]').forEach(b => {
+      b.onclick = () => {
+        const p = cfg.presets[+b.dataset.p];
+        Object.keys(p.values).forEach(id => { $('in-' + id).value = p.values[id]; });
+        load();
+      };
+    });
+    root.querySelectorAll('.tab').forEach(t => {
+      t.onclick = () => { mi = +t.dataset.k; renderCode(); if (input) build(); };
+    });
+    bCopy.onclick = () => {
+      const text = modes[mi].lines.join('\n') + '\n';
+      const done = () => { bCopy.textContent = '已复制'; setTimeout(() => { bCopy.textContent = '复制代码'; }, 1400); };
+      const fallback = () => {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { bCopy.textContent = '请手动复制'; }
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    };
+    document.addEventListener('keydown', e => {
+      const t = e.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (!inView(root)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(idx - 1); }
+      else if (e.key === ' ' && tag !== 'BUTTON' && tag !== 'SUMMARY') { e.preventDefault(); toggle(); }
+    });
+
+    renderCode();
+    load();
+    window.__demo = {
+      cfg, modes,
+      run: (k, inp) => modes[k].generate(clone(inp)),
+      steps: () => steps,
+      goto: k => go(k),
+      setMode: k => { mi = k; renderCode(); build(); },
+      count: () => steps.length
+    };
+  }
+
+  window.Engine = { init, esc, fmt, clone, parseIntList, addPtr, arrayView, mapView, barsView, legend, hlPy };
+  highlightStatic();
+})();
+</script>
+<script>
+(function () {
+  const E = Engine;
+  const CODE = `
+class Solution:  # LeetCode 要求的题解类
+    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:  # 用前序和中序重建树，返回根
+        index = {val: i for i, val in enumerate(inorder)}  # 值 → 中序下标 @@idx
+        pre_idx = 0  # 前序指针：下一个要被用作根的前序元素的下标 @@p0
+        def build(in_lo, in_hi):  # 用中序区间 [in_lo, in_hi]（闭区间）对应的那些节点构造子树 @@def
+            nonlocal pre_idx  # pre_idx 要被重新赋值（+= 1），必须声明
+            if in_lo > in_hi:  # 中序区间为空：这棵子树没有节点 @@if
+                return None  # 空树（不消耗前序元素） @@r0
+            root_val = preorder[pre_idx]  # 按前序顺序取下一个元素，它就是当前子树的根 @@rv
+            pre_idx += 1  # 这个元素已用掉，指针后移 @@inc
+            root = TreeNode(root_val)  # 创建根节点 @@mk
+            k = index[root_val]  # 根在中序中的位置 @@k
+            root.left = build(in_lo, k - 1)  # 必须先建左子树：前序里根后面紧跟的是整个左子树 @@L
+            root.right = build(k + 1, in_hi)  # 左子树把它的元素全部消耗完后，指针正好指向右子树的根 @@R
+            return root  # 返回这棵子树的根 @@ret
+        return build(0, len(inorder) - 1)  # 从完整的中序区间开始 @@call
+`;
+  // ---- 二叉树视图与输入解析（各二叉树题共用） ----
+  // 树用三个数组表示：T.val[id]、T.left[id]、T.right[id]（没有孩子是 null），T.root 是根的 id
+  function parseLevel(text, o) {
+    o = o || {};
+    const t = String(text).trim().replace(/^\[|\]$/g, '').trim();
+    if (!t) return [];
+    const arr = t.split(/[,，\s]+/).filter(Boolean).map(p => {
+      if (/^(null|None|#)$/i.test(p)) return null;
+      if (!/^-?\d+$/.test(p)) throw new Error('“' + p + '” 不是整数，也不是 null');
+      return parseInt(p, 10);
+    });
+    while (arr.length && arr[arr.length - 1] === null) arr.pop();
+    if (arr.length && arr[0] === null) throw new Error('根节点不能是 null');
+    const T = treeFromArray(arr);
+    const n = T.val.length;
+    if (o.minNodes && n < o.minNodes) throw new Error('这道题至少需要 ' + o.minNodes + ' 个节点');
+    if (n > (o.maxNodes || 15)) throw new Error('为了看清每一步，最多 ' + (o.maxNodes || 15) + ' 个节点');
+    if (o.min !== undefined && T.val.some(v => v < o.min)) throw new Error('节点值不能小于 ' + o.min);
+    if (o.max !== undefined && T.val.some(v => v > o.max)) throw new Error('节点值不要超过 ' + o.max);
+    return arr;
+  }
+  function treeFromArray(arr) {
+    const T = { val: [], left: [], right: [], root: null };
+    if (!arr.length || arr[0] === null) return T;
+    const mk = v => { T.val.push(v); T.left.push(null); T.right.push(null); return T.val.length - 1; };
+    T.root = mk(arr[0]);
+    const q = [T.root];
+    let i = 1;
+    while (q.length && i < arr.length) {
+      const id = q.shift();
+      if (i < arr.length && arr[i] !== null) { T.left[id] = mk(arr[i]); q.push(T.left[id]); }
+      i++;
+      if (i < arr.length && arr[i] !== null) { T.right[id] = mk(arr[i]); q.push(T.right[id]); }
+      i++;
+    }
+    return T;
+  }
+  // 按 LeetCode 的层序格式输出（去掉末尾的 null）
+  function treeToArray(T, root) {
+    root = root === undefined ? T.root : root;
+    if (root === null) return [];
+    const out = [], q = [root];
+    while (q.length) {
+      const id = q.shift();
+      if (id === null) { out.push(null); continue; }
+      out.push(T.val[id]); q.push(T.left[id]); q.push(T.right[id]);
+    }
+    while (out.length && out[out.length - 1] === null) out.pop();
+    return out;
+  }
+  function treeView(T, o) {
+    o = o || {};
+    const SX = 52, SY = 88, R = 21, TP = 14, PAD = 10;
+    const roots = (o.roots || [T.root]).filter(r => r !== null && r !== undefined);
+    if (!roots.length) return '<div class="map-empty">' + (o.empty || '（空树）') + '</div>';
+    const pos = {};
+    let rank = 0, maxD = 0;
+    roots.forEach((r, ri) => {
+      if (ri) rank += 0.6;
+      const walk = (id, d, guard) => {
+        if (id === null || id === undefined || guard > 40 || pos[id]) return;
+        walk(T.left[id], d + 1, guard + 1);
+        pos[id] = { x: rank++, y: d };
+        maxD = Math.max(maxD, d);
+        walk(T.right[id], d + 1, guard + 1);
+      };
+      walk(r, 0, 0);
+    });
+    const cx = id => PAD + R + pos[id].x * SX, cy = id => TP + R + pos[id].y * SY;
+    const width = PAD * 2 + R * 2 + (rank - 1) * SX, height = TP + R * 2 + maxD * SY + 46;
+    const hl = new Set(o.hlEdges || []);
+    let svg = '<svg width="' + width + '" height="' + height + '" style="position:absolute;left:0;top:0;pointer-events:none">';
+    Object.keys(pos).forEach(k => {
+      const id = +k;
+      [T.left[id], T.right[id]].forEach(c => {
+        if (c === null || c === undefined || !pos[c]) return;
+        const on = hl.has(c);
+        svg += '<line x1="' + cx(id) + '" y1="' + (cy(id) + R - 2) + '" x2="' + cx(c) + '" y2="' + (cy(c) - R + 2) + '" style="stroke:var(--' + (on ? 'accent' : 'rule') + ');stroke-width:' + (on ? 3 : 2) + '"/>';
+      });
+    });
+    svg += '</svg>';
+    let html = '<div style="overflow-x:auto;padding:2px 0 4px"><div style="position:relative;width:' + width + 'px;height:' + height + 'px">' + svg;
+    Object.keys(pos).forEach(k => {
+      const id = +k, c = (o.cls && o.cls[id]) || '';
+      const badge = o.badge && o.badge[id] !== undefined ? '<span style="position:absolute;left:' + (R * 2 - 6) + 'px;top:-8px;font-size:.66rem;line-height:1;padding:3px 5px;border-radius:9px;background:var(--surface);border:1px solid var(--rule);color:var(--ink);white-space:nowrap;font-family:JetBrains Mono,SF Mono,Menlo,Consolas,monospace">' + E.esc(o.badge[id]) + '</span>' : '';
+      html += '<div class="cell ' + c + '" style="position:absolute;left:' + (cx(id) - R) + 'px;top:' + (cy(id) - R) + 'px;min-width:' + (R * 2) + 'px">' +
+        '<div class="box" style="min-width:' + (R * 2) + 'px;width:' + (R * 2) + 'px;height:' + (R * 2) + 'px;border-radius:50%;padding:0;font-size:.92rem">' + E.esc(T.val[id]) + '</div>' + badge +
+        '<div class="tags">' + ((o.ptrs && o.ptrs[id]) || []).map(p => '<span class="tag ' + p.c + '">' + E.esc(p.label) + '</span>').join('') + '</div></div>';
+    });
+    return html + '</div></div>';
+  }
+  function tptr(ptrs, id, label, c) {
+    if (id === null || id === undefined) return;
+    (ptrs[id] = ptrs[id] || []).push({ label, c });
+  }
+  const traw = (T, id) => (id === null || id === undefined ? null : { raw: 'TreeNode(' + T.val[id] + ')' });
+  const tclone = T => ({ val: T.val.slice(), left: T.left.slice(), right: T.right.slice(), root: T.root });
+
+  function gen(inp) {
+    const pre = inp.preorder, ino = inp.inorder, S = [], stack = [];
+    const index = {}; ino.forEach((v, i) => { index[v] = i; });
+    const T = { val: [], left: [], right: [], root: null };
+    const attached = {};
+    let pi = null;
+    const roots = () => { const r = []; if (T.root !== null) r.push(T.root); stack.forEach(f => { if (f.id !== undefined && !attached[f.id]) r.push(f.id); }); return r; };
+    const push = (line, desc, viz) => {
+      const top = stack[stack.length - 1];
+      S.push({ line, desc, vars: E.clone(Object.assign(pi !== null ? { pre_idx: pi } : {}, top ? { in_lo: top.lo, in_hi: top.hi } : {}, top && top.k !== undefined ? { root_val: T.val[top.id], k: top.k } : {})),
+        viz: E.clone(Object.assign({ T: tclone(T), roots: roots(), pi, range: top ? [top.lo, top.hi] : null, k: top ? top.k : undefined, cur: top ? top.id : undefined }, viz)) });
+    };
+    push('idx', '先建字典 <code>index</code>：值 → 中序下标，查根的位置只要 O(1)。', {});
+    pi = 0;
+    push('p0', '<code>pre_idx = 0</code>：前序的第一个元素就是整棵树的根。', {});
+    const build = (lo, hi) => {
+      const fr = { lo, hi }; stack.push(fr);
+      if (lo > hi) { push(['def', 'if', 'r0'], '<code>build(' + lo + ', ' + hi + ')</code>：中序区间为空，这棵子树没有节点，返回 None（不消耗前序元素）。', {}); stack.pop(); return null; }
+      const rv = pre[pi];
+      push(['def', 'if', 'rv'], '<code>build(' + lo + ', ' + hi + ')</code>：中序区间 ' + E.fmt(ino.slice(lo, hi + 1)) + '。这棵子树的根是前序里下一个元素 <code>preorder[' + pi + '] = ' + rv + '</code>。', { look: pi });
+      pi++;
+      const id = T.val.length; T.val.push(rv); T.left.push(null); T.right.push(null);
+      fr.id = id; if (T.root === null) { T.root = id; attached[id] = true; }
+      push(['inc', 'mk'], '<code>pre_idx</code> 后移到 ' + pi + '，新建节点 ' + rv + '。', { fresh: id });
+      fr.k = index[rv];
+      push('k', '查字典：' + rv + ' 在中序里的下标 <code>k = ' + fr.k + '</code>。左边 ' + E.fmt(ino.slice(lo, fr.k)) + ' 是左子树，右边 ' + E.fmt(ino.slice(fr.k + 1, hi + 1)) + ' 是右子树。', {});
+      push('L', '先建左子树 <code>build(' + lo + ', ' + (fr.k - 1) + ')</code>。', {});
+      const l = build(lo, fr.k - 1);
+      T.left[id] = l; if (l !== null) attached[l] = true;
+      push('L', (l === null ? rv + ' 的左子树为空。' : '左子树建好，接到 ' + rv + ' 的左边。') + '此时 pre_idx = ' + pi + (pi < pre.length ? '，指向 ' + pre[pi] + '。' : '。'), { hlEdge: l });
+      push('R', '再建右子树 <code>build(' + (fr.k + 1) + ', ' + hi + ')</code>。', {});
+      const r = build(fr.k + 1, hi);
+      T.right[id] = r; if (r !== null) attached[r] = true;
+      push(['R', 'ret'], (r === null ? rv + ' 的右子树为空。' : '右子树建好，接到 ' + rv + ' 的右边。') + '返回 ' + rv + '。', { hlEdge: r });
+      stack.pop();
+      return id;
+    };
+    push('call', '<code>build(0, ' + (ino.length - 1) + ')</code>：从完整的中序区间开始。', {});
+    build(0, ino.length - 1);
+    push('call', '返回整棵树：<code>' + E.fmt(treeToArray(T)) + '</code>。', { fin: true, roots: [T.root] });
+    S[S.length - 1].result = treeToArray(T);
+    return S;
+  }
+
+  function render(st, el, ctx) {
+    const pre = ctx.input.preorder, ino = ctx.input.inorder, v = st.viz, T = v.T, cls = {}, ptrs = {};
+    T.val.forEach((_, id) => { cls[id] = v.fin ? 'c-hit' : 'c-z1'; });
+    if (v.cur !== undefined && !v.fin) { cls[v.cur] = 'c-cur'; tptr(ptrs, v.cur, 'root', 'p-a'); }
+    if (v.fresh !== undefined) cls[v.fresh] = 'c-mark';
+    const pcls = {}, pptr = {};
+    if (v.pi !== null) for (let i = 0; i < pre.length; i++) pcls[i] = i < v.pi ? 'c-dim' : '';
+    if (v.look !== undefined) pcls[v.look] = 'c-mark';
+    if (v.pi !== null && !v.fin) E.addPtr(pptr, v.pi < pre.length ? v.pi : null, 'pre_idx', 'p-c');
+    const icls = {}, iptr = {};
+    if (v.range && !v.fin) {
+      for (let i = 0; i < ino.length; i++) icls[i] = i >= v.range[0] && i <= v.range[1] ? 'c-in' : 'c-dim';
+      if (v.k !== undefined) icls[v.k] = 'c-mark';
+      E.addPtr(iptr, v.range[0] < ino.length ? v.range[0] : null, 'in_lo', 'p-a');
+      E.addPtr(iptr, v.range[1], 'in_hi', 'p-b');
+      if (v.k !== undefined) E.addPtr(iptr, v.k, 'k', 'p-c');
+    }
+    el.innerHTML =
+      '<div class="vrow" style="align-items:flex-start;gap:8px 28px">' +
+      '<div class="vblk"><div class="vcap">preorder（灰色是已经用掉的）</div>' + E.arrayView(pre, { cls: pcls, ptrs: pptr, small: true }) + '</div>' +
+      '<div class="vblk"><div class="vcap">inorder' + (v.range && !v.fin ? '（当前区间 [' + v.range[0] + ', ' + v.range[1] + ']）' : '') + '</div>' + E.arrayView(ino, { cls: icls, ptrs: iptr, small: true }) + '</div></div>' +
+      '<div class="vblk"><div class="vcap">正在构建的树（还没接上父节点的子树画在右边）</div>' + treeView(T, { roots: v.roots, cls, ptrs, hlEdges: v.hlEdge !== undefined && v.hlEdge !== null ? [v.hlEdge] : [], empty: '（还没有节点）' }) + '</div>' +
+      E.legend([['in', '当前中序区间'], ['mark', '根 / 新建的节点'], ['cur', '当前这一层的根'], ['z1', '已建好的节点'], ['dim', '已用掉 / 区间外']]);
+  }
+
+  Engine.init({
+    modes: [{ id: 'dc', label: '分治 + 哈希表', code: CODE, generate: gen }],
+    inputs: [{ id: 'p', label: 'preorder', value: '3,9,20,15,7' }, { id: 'i', label: 'inorder', value: '9,3,15,20,7' }],
+    presets: [
+      { label: '示例 1', values: { p: '3,9,20,15,7', i: '9,3,15,20,7' } },
+      { label: '示例 2', values: { p: '-1', i: '-1' } },
+      { label: '偏左的树', values: { p: '1,2,4,5,3,6', i: '4,2,5,1,6,3' } }
+    ],
+    parse(v) {
+      const o = { minLen: 1, maxLen: 10, min: -99, max: 99, example: '3,9,20,15,7' };
+      const preorder = E.parseIntList(v.p, o), inorder = E.parseIntList(v.i, o);
+      if (preorder.length !== inorder.length) throw new Error('两个序列的长度必须一样');
+      if (new Set(preorder).size !== preorder.length) throw new Error('这道题要求节点值互不相同');
+      if (preorder.slice().sort((a, b) => a - b).join() !== inorder.slice().sort((a, b) => a - b).join()) throw new Error('两个序列包含的值必须相同');
+      // 校验能否构成合法的树
+      const idx = {}; inorder.forEach((x, k) => { idx[x] = k; });
+      let p = 0, okk = true;
+      const chk = (lo, hi) => { if (lo > hi) return; const k = idx[preorder[p++]]; if (k < lo || k > hi) { okk = false; return; } chk(lo, k - 1); if (okk) chk(k + 1, hi); };
+      chk(0, inorder.length - 1);
+      if (!okk) throw new Error('这两个序列不是同一棵树的前序和中序遍历');
+      return { preorder, inorder };
+    },
+    render
+  });
+})();
+</script>
+</body>
+</html>
